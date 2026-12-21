@@ -384,7 +384,7 @@ const icon=n=>{const c=CI[n]||CI['其他'];return `<span class="ic"><svg viewBox
 /* ---------- 插畫 ---------- */
 const night=()=>{const h=new Date().getHours();return h<6||h>=18};
 const moonSvg=(cx,cy,r)=>`<path d="M${cx+r*.35} ${cy-r}A${r} ${r} 0 1 0 ${cx+r} ${cy+r*.25}A${r*.78} ${r*.78} 0 0 1 ${cx+r*.35} ${cy-r}z" fill="var(--moon)"/>`;
-function sceneSvg(withJar){
+function sceneSvg(withJar,desk){
   const nt=night(),pane=nt?'var(--night)':'var(--sky)';
   const sky=nt?moonSvg(52,62,16)+'<circle cx="150" cy="40" r="1.4" fill="var(--moon)"/><circle cx="178" cy="78" r="1" fill="var(--moon)"/>'
     :'<circle cx="56" cy="60" r="15" fill="var(--moon)"/><path class="lt" d="M120 50h26M128 58h30" style="stroke:#fff;opacity:.8"/>';
@@ -402,9 +402,8 @@ function sceneSvg(withJar){
     <circle class="dot" cx="88" cy="146" r="3.6"/><circle class="dot" cx="112" cy="146" r="3.6"/>
     <path id="mouth" class="mo" d="M94 156q6 6 12 0"/>
     <ellipse class="ln" cx="268" cy="192" rx="20" ry="5.5"/><path class="ln" d="M248 192v-6M288 192v-6"/><ellipse class="ln" cx="268" cy="186" rx="20" ry="5.5"/><path class="ln" d="M250 180v-6M286 180v-6"/><ellipse class="ln" cx="268" cy="174" rx="18" ry="5"/>`;
-  }else{
-    s+=`<path class="ln" d="M-2 198h364"/><rect class="lid" x="70" y="160" width="60" height="18" rx="7"/><path class="jb" d="M66 176h68c7 0 11 4 11 11v12H55v-12c0-7 4-11 11-11z"/><rect x="88" y="166" width="24" height="4.5" rx="2.2" fill="var(--paper)"/>`;
   }
+  if(desk)s+='<path class="ln" d="M-2 197h364"/>';
   return s;
 }
 
@@ -505,7 +504,7 @@ function note(t){const n=$('#note');n.textContent=t||'';n.hidden=!t}
 /* ---------- 登入 ---------- */
 let linkMode=false;
 function renderLogin(){
-  $('#lScene').innerHTML=sceneSvg(false);
+  $('#lScene').innerHTML=sceneSvg(true,true);const jf=$('#lScene #jf');if(jf){jf.setAttribute('y',154);jf.setAttribute('height',42)}
   if(!$('#lEmail').value)$('#lEmail').value=readLS('xhb-login-email','')||'';
   $('#lPwW').hidden=linkMode;$('#lGo').textContent=linkMode?'寄登入信給我':'登入';
   $('#lMode').textContent=linkMode?'改用密碼登入':'忘記密碼？改寄登入信';
@@ -562,7 +561,7 @@ function flipHtml(v){
 let sceneNight=null;
 function renderHome(){
   const nt=night();
-  if(sceneNight!==nt||!$('#jf')){$('#hScene').innerHTML=sceneSvg(true);sceneNight=nt}
+  if(sceneNight!==nt||!$('#hScene #jf')){$('#hScene').innerHTML=sceneSvg(true);sceneNight=nt}
   $('#mLbl').textContent=cLabel(cur);
   const inM=exps().filter(e=>cycleOf(e.date)===cur);
   const mine=inM.filter(counts),other=sum(inM.filter(e=>!counts(e)));
@@ -584,8 +583,8 @@ function renderHome(){
     dt=left>0?`到 ${cLabel(cur).split('–')[1]||'月底'} 還有 ${dl} 天，每天約可花 ${money(Math.floor(left/dl))}`:`這一期還有 ${dl} 天，先省一點吧`}
   else if(cur<tm)dt=`這一期共記了 ${mine.length} 筆`;else dt='這一期還沒開始';
   $('#hDay').textContent=dt;
-  const jf=$('#jf');if(jf){const h=84*r;jf.setAttribute('y',196-h);jf.setAttribute('height',h)}
-  const mo=$('#mouth');if(mo)mo.setAttribute('d',left<0?'M94 160q6-5 12 0':r<.25?'M95 158h10':'M94 156q6 6 12 0');
+  const jf=$('#hScene #jf');if(jf){const h=84*r;jf.setAttribute('y',196-h);jf.setAttribute('height',h)}
+  const mo=$('#hScene #mouth');if(mo)mo.setAttribute('d',left<0?'M94 160q6-5 12 0':r<.25?'M95 158h10':'M94 156q6 6 12 0');
   const o=$('#hOther');o.hidden=!other;o.textContent=other?`另有小專案花費 ${money(other)}，另外計算，沒有計入上面的預算。`:'';
   catRows(mine,$('#hCats'));
   listRows(mine,$('#hList'),'這一期還沒有記帳。按下方「記一筆」開始吧。',true);
