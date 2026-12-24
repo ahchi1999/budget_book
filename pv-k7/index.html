@@ -798,6 +798,8 @@ function kGet(r,at,amt){
 }
 const kIn=(r,day)=>r.start_date<=day&&day<=r.end_date;
 const kType=c=>c.kind||'card';
+/* 登錄記在活動上；「這張是 Visa 卡」這種確認記在文字上，換期不用重按 */
+const kKey=r=>r.confirm_label||r.id;
 /* 今天能不能用：星期、日期、額滿 */
 function kOn(r,day){
   const[y,m,d]=day.split('-').map(Number),w=new Date(y,m-1,d).getDay();
@@ -812,7 +814,7 @@ function kOne(card,pay,rules,ch,amt,day){
   const mine=r=>r.card_id===card.id&&(!(r.pays||[]).length||r.pays.includes(way));
   const own=r=>r.card_id===card.id?at:(pay.attrs||{});
   const m=rules.filter(r=>(mine(r)||(pay&&r.card_id===pay.id))&&kIn(r,day)&&kHit(r,ch)&&kCond(r,own(r)));
-  const on=m.filter(r=>r.kind!=='info'&&kOn(r,day)),ok=r=>!r.needs_reg||reg.includes(r.id),get=r=>kGet(r,own(r),amt);
+  const on=m.filter(r=>r.kind!=='info'&&kOn(r,day)),ok=r=>!r.needs_reg||reg.includes(kKey(r)),get=r=>kGet(r,own(r),amt);
   const bon=on.filter(r=>r.kind==='bonus');
   let best=null;
   for(const b of on.filter(r=>r.kind==='base')){
@@ -858,19 +860,20 @@ const kNeed=r=>{const a=[];
   return a.join('，')};
 const kAt=(o,r)=>(o.pay&&r.card_id===o.pay.id?o.pay.attrs:o.card.attrs)||{};
 const kName=o=>o.card.name+(o.pay?`＋${o.pay.name}`:'');
-function kLines(o){
+function kLines(o,seen){
   const L=[];
-  o.used.forEach(r=>{const at=kAt(o,r),n=kNeed({...r,needs_reg:false});
+  o.used.forEach(r=>{if(o.pay&&r.card_id===o.pay.id){if(seen.has(r.id))return;seen.add(r.id)}
+    const at=kAt(o,r),n=kNeed({...r,needs_reg:false});
     if(r.kind==='bonus'){const mn=kNum(r.min_amt),miss=kAmt&&mn!==null&&kAmt<mn;L.push(miss?`${r.title}沒算進去，${kNeed({...r,needs_reg:false,cap:null})}才有`:`含${r.title}${kNum(r.flat)!==null?'':' '+kP(kPct(r,at))}${n?`，${n}`:''}`)}
     else if(n)L.push(n);
     if(r.note)L.push(r.note)});
   if(kType(o.card)==='card')o.info.filter(r=>r.card_id===o.card.id).forEach(r=>L.push(`${r.plan?`「${r.plan}」`:''}${r.title}。${r.note}`));
   return L;
 }
-function kPend(o){
-  return o.pend.map(r=>{const at=kAt(o,r),fl=kNum(r.flat)!==null;
-    return `<p>${esc(fl?r.title:`${r.title}再加 ${kP(kPct(r,at))}`)}：${esc(kNeed(r))}${r.note?`，${esc(r.note)}`:''}</p><button type="button" class="kr" data-reg="${esc(r.id)}" data-card="${esc(o.card.id)}">${esc(r.confirm_label||'我登錄好了')}</button>`}).join('')
-    +o.used.filter(r=>r.needs_reg).map(r=>`<button type="button" class="kr" data-reg="${esc(r.id)}" data-card="${esc(o.card.id)}" aria-pressed="true">✓ ${esc(r.confirm_label||r.title+'已登錄')}</button>`).join('');
+function kPend(o,seen){
+  return o.pend.map(r=>{const at=kAt(o,r),fl=kNum(r.flat)!==null,old=seen.has(r.id);if(o.pay&&r.card_id===o.pay.id)seen.add(r.id);
+    return `${old?'':`<p>${esc(fl?r.title:`${r.title}再加 ${kP(kPct(r,at))}`)}：${esc(kNeed(r))}${r.note?`，${esc(r.note)}`:''}</p>`}<button type="button" class="kr" data-reg="${esc(kKey(r))}" data-card="${esc(o.card.id)}">${esc(r.confirm_label||'我登錄好了')}</button>`}).join('')
+    +o.used.filter(r=>r.needs_reg).map(r=>`<button type="button" class="kr" data-reg="${esc(kKey(r))}" data-card="${esc(o.card.id)}" aria-pressed="true">✓ ${esc(r.confirm_label||r.title+'已登錄')}</button>`).join('');
 }
 function kSetHtml(first){
   const cs=S.ck.cards.filter(c=>(c.attr_defs||[]).length&&(!first||!(c.attrs||{}).ok));
@@ -894,13 +897,14 @@ function renderCard(){
     /* 加碼標 solo：不能和導購一起拿，導購改列在「也可以留意」 */
     const alone=top&&(top.used||[]).some(r=>r.kind==='bonus'&&r.solo);
     if(!alone)ex.portal.forEach(r=>{const p=kPct(r,{});h+=`<div class="kpo"><b>先從 ${esc(ex.T[r.card_id].name)} 點進去${p?`，再多 ${nf.format(p)}%`:''}</b><p>${esc([kNum(r.cap)!==null?`${r.cap_period}最多 ${nf.format(r.cap)} 點`:'',r.note].filter(Boolean).join('，'))}</p></div>`});
+    const seen=new Set();
     live.forEach((o,i)=>{
       if(kType(o.card)==='wallet'&&o.v<=0&&o.up<=0)return;
       if(o.v<=0&&o.up<=0){if(top.v>0||top.up>0)h+=`<div class="k2"><div class="kt"><span>${esc(kName(o))}</span><span>沒有回饋</span></div></div>`;return}
       const best=i===0,tie=i>0&&Math.abs(o.v-top.v)<1e-9,pl=o.base&&o.base.plan;
       const up=o.up>o.v+1e-9?`<p>符合下面條件的話是 ${kV(o.up)}</p>`:'';
-      if(best)h+=`<div class="k1"><div class="kt"><b>${esc(kName(o))}</b><span class="n">${kV(o.v)}</span></div>${pl?`<span class="sw1">先切到「${esc(pl)}」</span>`:''}${up}${kLines(o).map(t=>`<p>${esc(t)}</p>`).join('')}${kPend(o)}</div>`;
-      else h+=`<div class="k2"><div class="kt"><span>${esc(kName(o))}${tie?'（一樣多）':''}</span><span class="n">${kV(o.v)}</span></div>${pl?`<p>要切到「${esc(pl)}」</p>`:''}${up}${tie||up||o.pay||kType(o.card)==='wallet'?kLines(o).map(t=>`<p>${esc(t)}</p>`).join('')+kPend(o):''}</div>`;
+      if(best)h+=`<div class="k1"><div class="kt"><b>${esc(kName(o))}</b><span class="n">${kV(o.v)}</span></div>${pl?`<span class="sw1">先切到「${esc(pl)}」</span>`:''}${up}${kLines(o,seen).map(t=>`<p>${esc(t)}</p>`).join('')}${kPend(o,seen)}</div>`;
+      else h+=`<div class="k2"><div class="kt"><span>${esc(kName(o))}${tie?'（一樣多）':''}</span><span class="n">${kV(o.v)}</span></div>${pl?`<p>要切到「${esc(pl)}」</p>`:''}${up}${tie||up||o.pay||kType(o.card)==='wallet'?kLines(o,seen).map(t=>`<p>${esc(t)}</p>`).join('')+kPend(o,seen):''}</div>`;
     });
     rk.filter(o=>o.stale&&kType(o.card)==='card').forEach(o=>{h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}</span><span>等更新</span></div><p>之前的優惠已到期，還沒有新的資料，沒有列入比較。</p></div>`});
     const wd=a=>'週'+a.map(x=>WK[x]).join('、'),ls=[...ex.off.map(r=>`${ex.T[r.card_id].name}${r.kind==='bonus'?'加碼':''} ${kP(kPct(r,ex.T[r.card_id].attrs||{}))}：${r.full_until&&day<=r.full_until?'這期名額已滿':(r.mdays||[]).length?`每月 ${r.mdays.join('、')} 日才有`:`${wd(r.weekdays)}才有`}${kNum(r.min_amt)!==null?`，單筆滿 ${money(r.min_amt)}`:''}`),...(alone?ex.portal.map(r=>`不用${top.pay?top.pay.name:top.card.name}的話，可以改從 ${ex.T[r.card_id].name} 點進去，多 ${kP(kPct(r,{}))}`):[]),...ex.tips.map(r=>`${ex.T[r.card_id].name}：${r.title}。${r.note}`)];
@@ -911,7 +915,7 @@ function renderCard(){
   kDraw();
   const ds=cards.map(x=>x.checked_at).filter(Boolean).sort(),old=ds[0];
   $('#kFoot').innerHTML=(old?`優惠在 ${esc(short(old))} 查過${old.slice(0,7)<day.slice(0,7)?'，這個月還沒更新':''}。名額和 LINE 購物的 % 會變動，結帳前以 App 顯示為準。滿額分期、生日月這類活動沒有列入。`:'')
-    +'<br>'+cards.map(x=>`${/^https:\/\//.test(x.source_url||'')?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.name)}官方頁</a>`:esc(x.name)}${x.check_note?`：${esc(x.check_note)}`:''}`).join('<br>');
+    +'<br>'+cards.map(x=>`${/^https:\/\//.test(x.source_url||'')?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.name)}${/[a-z]$/i.test(x.name)?' ':''}官方頁</a>`:esc(x.name)}${x.check_note?`：${esc(x.check_note)}`:''}`).join('<br>');
 }
 function kDraw(){
   const q=$('#kQ').value.trim(),hit=kFind(S.ck.ch,q),btn=c=>`<button type="button" class="kc${c.key===kCh?' on':''}" data-ch="${esc(c.key)}" aria-pressed="${c.key===kCh}">${esc(c.label)}</button>`;
