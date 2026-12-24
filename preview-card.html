@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ECE9DF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小荷包">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>小荷包記帳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">
+<script>window.supabase={createClient:()=>{const D={"xhb_cards": [{"id": "cube", "name": "甲卡", "bank": "甲銀行世華", "sort": 1, "attrs": {"level": "L1", "net": "other"}, "attr_defs": [{"k": "level", "label": "卡費怎麼繳", "opts": [["L1", "其他方式"], ["L2", "甲銀行帳戶自動扣款，或用 銀行 App 繳"], ["L3", "甲銀行財富管理貴賓"]]}, {"k": "net", "label": "卡面標誌", "opts": [["other", "Visa／Mastercard"], ["JCB", "JCB"]]}], "source_url": "https://example.com/", "checked_at": "2026-12-24", "check_note": "2027 上半年的方案已公布並排入"}, {"id": "j", "name": "乙卡", "bank": "乙銀行", "sort": 2, "attrs": {"ebill": "yes"}, "attr_defs": [{"k": "ebill", "label": "乙銀行帳戶自動扣繳＋電子帳單", "opts": [["yes", "都有設定"], ["no", "沒有"]]}], "source_url": "https://example.com/", "checked_at": "2026-12-24", "check_note": "2027 年的優惠還沒公布"}, {"id": "momo", "name": "丙卡", "bank": "乙銀行", "sort": 3, "attrs": {}, "attr_defs": [], "source_url": "https://example.com/", "checked_at": "2026-12-24", "check_note": "2027 年的優惠還沒公布"}, {"id": "eslite", "name": "丁卡", "bank": "丁銀行", "sort": 4, "attrs": {"autopay": "no", "member": "white"}, "attr_defs": [{"k": "autopay", "label": "用丁銀行帳戶自動扣卡費", "opts": [["yes", "有"], ["no", "沒有"]]}, {"k": "member", "label": "誠品會員等級", "opts": [["white", "白卡／非會員"], ["gold", "金卡"], ["black", "黑卡"]]}], "source_url": "https://example.com/", "checked_at": "2026-12-24", "check_note": "2027 年的優惠還沒公布"}], "xhb_card_channels": [{"key": "dining", "label": "餐廳", "grp": "日常", "keywords": ["吃飯", "午餐", "晚餐", "早午餐", "咖啡", "星巴克", "火鍋", "燒肉", "飲料", "手搖", "聚餐", "小吃"], "hint": "百貨、飯店裡的餐廳可能算成百貨或飯店", "sort": 1}, {"key": "delivery", "label": "外送", "grp": "日常", "keywords": ["foodpanda", "熊貓", "uber eats", "ubereats", "優食"], "hint": "", "sort": 2}, {"key": "seven", "label": "7-ELEVEN", "grp": "日常", "keywords": ["7-11", "711", "小七", "seven", "超商", "便利商店", "統一超商"], "hint": "", "sort": 3}, {"key": "family", "label": "全家", "grp": "日常", "keywords": ["familymart", "超商", "便利商店"], "hint": "", "sort": 4}, {"key": "pxmart", "label": "全聯", "grp": "日常", "keywords": ["px mart", "px pay", "福利中心", "超市"], "hint": "", "sort": 5}, {"key": "carrefour", "label": "萬家福／家樂福", "grp": "日常", "keywords": ["carrefour", "樂家康", "量販", "超市"], "hint": "", "sort": 6}, {"key": "drug", "label": "屈臣氏／康是美", "grp": "日常", "keywords": ["watsons", "cosmed", "藥妝"], "hint": "", "sort": 7}, {"key": "dept", "label": "百貨公司", "grp": "日常", "keywords": ["新光三越", "sogo", "遠百", "遠東百貨", "微風", "101", "漢神", "統一時代", "京站", "美麗華", "lalaport", "三井", "outlet", "夢時代", "巨城", "環球"], "hint": "店中櫃（像 UNIQLO、無印）不算百貨", "sort": 8}, {"key": "eslite", "label": "誠品門市", "grp": "日常", "keywords": ["誠品書店", "誠品生活", "誠品行旅", "誠品電影院", "酒窖", "eslite"], "hint": "", "sort": 9}, {"key": "mcd", "label": "麥當勞", "grp": "日常", "keywords": ["mcdonald", "麥當當", "得來速"], "hint": "", "sort": 10}, {"key": "momo", "label": "momo", "grp": "網購", "keywords": ["momo購物網", "乙銀行媒"], "hint": "", "sort": 11}, {"key": "shopee", "label": "蝦皮", "grp": "網購", "keywords": ["shopee"], "hint": "", "sort": 12}, {"key": "pchome", "label": "PChome", "grp": "網購", "keywords": ["pchome24h"], "hint": "", "sort": 13}, {"key": "coupang", "label": "酷澎", "grp": "網購", "keywords": ["coupang"], "hint": "", "sort": 14}, {"key": "eslite_on", "label": "誠品線上", "grp": "網購", "keywords": ["eslite.com"], "hint": "", "sort": 15}, {"key": "taobao", "label": "淘寶／天貓", "grp": "網購", "keywords": ["taobao", "tmall"], "hint": "", "sort": 16}, {"key": "stream", "label": "影音訂閱", "grp": "網購", "keywords": ["netflix", "spotify", "youtube", "disney", "hbo", "max", "apple music", "icloud", "app store", "google play", "訂閱", "串流"], "hint": "", "sort": 17}, {"key": "ai", "label": "AI 訂閱", "grp": "網購", "keywords": ["chatgpt", "claude", "gemini", "canva", "notion", "cursor", "perplexity", "duolingo", "gamma", "speak"], "hint": "", "sort": 18}, {"key": "ecom", "label": "其他網購", "grp": "網購", "keywords": ["官網", "yahoo", "博客來", "網路購物"], "hint": "", "sort": 19}, {"key": "hsr", "label": "高鐵", "grp": "交通旅遊", "keywords": ["台灣高鐵", "thsr"], "hint": "", "sort": 20}, {"key": "taxi", "label": "計程車／Uber", "grp": "交通旅遊", "keywords": ["uber", "yoxi", "台灣大車隊", "55688", "小黃", "計程車"], "hint": "", "sort": 21}, {"key": "cpc", "label": "中油加油", "grp": "交通旅遊", "keywords": ["加油", "中油", "台灣中油"], "hint": "限直營站", "sort": 22}, {"key": "fpc", "label": "台塑加油", "grp": "交通旅遊", "keywords": ["加油", "台塑", "台亞", "福懋", "速邁樂"], "hint": "", "sort": 23}, {"key": "parking", "label": "停車", "grp": "交通旅遊", "keywords": ["車麻吉", "utaggo", "停車費"], "hint": "甲卡 只算車麻吉和 uTagGo", "sort": 24}, {"key": "airline", "label": "機票", "grp": "交通旅遊", "keywords": ["航空", "華航", "長榮", "星宇", "虎航", "樂桃", "甲銀行航空", "酷航", "捷星", "大韓"], "hint": "", "sort": 25}, {"key": "ota", "label": "Klook／KKday／Agoda", "grp": "交通旅遊", "keywords": ["trip.com", "eztravel", "易遊網", "訂房", "klook", "kkday", "agoda"], "hint": "", "sort": 26}, {"key": "booking", "label": "Booking／Airbnb", "grp": "交通旅遊", "keywords": ["booking.com", "airbnb", "訂房"], "hint": "", "sort": 27}, {"key": "hotel", "label": "國內飯店", "grp": "交通旅遊", "keywords": ["住宿", "飯店", "旅館", "民宿"], "hint": "", "sort": 28}, {"key": "rental", "label": "租車", "grp": "交通旅遊", "keywords": ["irent", "和運", "格上"], "hint": "", "sort": 29}, {"key": "easycard", "label": "悠遊卡自動加值", "grp": "交通旅遊", "keywords": ["捷運", "公車", "悠遊卡", "加值"], "hint": "", "sort": 30}, {"key": "os_kr", "label": "韓國當地", "grp": "海外", "keywords": ["韓國", "釜山", "首爾", "korea"], "hint": "實體店面刷卡", "sort": 31}, {"key": "os_jp", "label": "日本當地", "grp": "海外", "keywords": ["日本", "東京", "大阪", "沖繩", "japan"], "hint": "實體店面刷卡", "sort": 32}, {"key": "os_th", "label": "泰國當地", "grp": "海外", "keywords": ["泰國", "曼谷"], "hint": "實體店面刷卡", "sort": 33}, {"key": "os_asia", "label": "中港澳新馬越", "grp": "海外", "keywords": ["中國", "香港", "澳門", "新加坡", "馬來西亞", "越南"], "hint": "實體店面刷卡", "sort": 34}, {"key": "os_other", "label": "其他國家", "grp": "海外", "keywords": ["歐洲", "美國", "澳洲", "海外", "國外"], "hint": "歐洲經濟區的實體店，乙銀行兩張卡不給回饋", "sort": 35}, {"key": "suica", "label": "日本交通卡儲值", "grp": "海外", "keywords": ["suica", "西瓜卡", "pasmo", "icoca"], "hint": "用 Apple Pay 儲值", "sort": 36}, {"key": "pxpay", "label": "全支付合作店家", "grp": "其他", "keywords": ["全支付"], "hint": "要用全支付付款", "sort": 37}, {"key": "ikea", "label": "IKEA", "grp": "其他", "keywords": ["宜家", "家具"], "hint": "", "sort": 38}, {"key": "insure", "label": "保費", "grp": "其他", "keywords": ["保險", "壽險"], "hint": "", "sort": 39}, {"key": "utility", "label": "水電瓦斯電信", "grp": "其他", "keywords": ["電費", "水費", "瓦斯", "電話費", "中華電信"], "hint": "", "sort": 40}, {"key": "general", "label": "其他國內消費", "grp": "其他", "keywords": ["一般", "實體店", "服飾", "看電影", "唱歌", "ktv"], "hint": "", "sort": 41}], "xhb_card_rules": [{"id": "cube-base-2026h2", "card_id": "cube", "kind": "base", "plan": "", "title": "一般消費", "channels": ["*"], "except_channels": ["pxmart", "utility", "easycard"], "rate": 0.3, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-07-01", "end_date": "2026-12-31", "note": ""}, {"id": "cube-play-2026", "card_id": "cube", "kind": "base", "plan": "方案一", "title": "指定通路", "channels": ["momo", "shopee", "pchome", "coupang", "taobao", "stream", "ai"], "except_channels": [], "rate": 0, "rate_by": {"level": {"L1": 2, "L2": 3, "L3": 3.3}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-01-01", "end_date": "2026-12-31", "note": "直接刷卡或 Apple Pay 才算，LINE Pay、街口不算"}, {"id": "cube-eat-2026", "card_id": "cube", "kind": "base", "plan": "方案二", "title": "指定通路", "channels": ["dining", "delivery", "drug", "dept", "eslite", "mcd"], "except_channels": [], "rate": 0, "rate_by": {"level": {"L1": 2, "L2": 3, "L3": 3.3}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-01-01", "end_date": "2026-12-31", "note": "直接刷卡或 Apple Pay 才算，LINE Pay、街口不算"}, {"id": "cube-trip-2026", "card_id": "cube", "kind": "base", "plan": "方案三", "title": "指定通路", "channels": ["hsr", "taxi", "airline", "ota", "booking", "hotel", "rental", "os_kr", "os_jp", "os_th", "os_asia", "os_other", "suica"], "except_channels": [], "rate": 0, "rate_by": {"level": {"L1": 2, "L2": 3, "L3": 3.3}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-01-01", "end_date": "2026-12-31", "note": "直接刷卡或 Apple Pay 才算，LINE Pay、街口不算"}, {"id": "cube-pick-2026", "card_id": "cube", "kind": "base", "plan": "方案四", "title": "指定通路", "channels": ["seven", "family", "pxmart", "carrefour", "cpc", "parking", "ikea"], "except_channels": [], "rate": 2, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-01-01", "end_date": "2026-12-31", "note": "超商、全聯限實體門市"}, {"id": "cube-fpc-2026", "card_id": "cube", "kind": "base", "plan": "方案五", "title": "指定通路", "channels": ["fpc", "seven", "family"], "except_channels": [], "rate": 2, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-06-01", "end_date": "2026-12-31", "note": "加油要用實體卡或 Apple Pay"}, {"id": "cube-pxpay-2026", "card_id": "cube", "kind": "base", "plan": "全支付", "title": "指定通路", "channels": ["pxmart", "pxpay"], "except_channels": [], "rate": 2, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-04-22", "end_date": "2026-12-31", "note": "要用全支付綁 甲卡付款"}, {"id": "cube-jcb-2026q4", "card_id": "cube", "kind": "base", "plan": "方案七", "title": "日本實體消費", "channels": ["os_jp", "suica"], "except_channels": [], "rate": 3.5, "rate_by": null, "cond": {"net": ["JCB"]}, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-12-01", "end_date": "2026-12-31", "note": "限 JCB 卡面"}, {"id": "cube-fixed-2026", "card_id": "cube", "kind": "info", "plan": "方案八", "title": "一般消費 1.2%、海外實體 2.5%", "channels": ["general", "ecom", "os_other"], "except_channels": [], "rate": 0, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-08-03", "end_date": "2026-12-31", "note": "不想每次切換方案時的選擇，換過去後期間內有變更限制，所以沒有列入比較"}, {"id": "cube-base-2027h1", "card_id": "cube", "kind": "base", "plan": "", "title": "一般消費", "channels": ["*"], "except_channels": ["pxmart", "utility", "easycard"], "rate": 0.3, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": ""}, {"id": "cube-play-2027h1", "card_id": "cube", "kind": "base", "plan": "方案一", "title": "指定通路", "channels": ["momo", "shopee", "pchome", "coupang", "stream", "ai"], "except_channels": [], "rate": 0, "rate_by": {"level": {"L1": 2, "L2": 3, "L3": 3.3}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "直接刷卡或 Apple Pay 才算，LINE Pay、街口不算"}, {"id": "cube-eat-2027h1", "card_id": "cube", "kind": "base", "plan": "方案二", "title": "指定通路", "channels": ["dining", "delivery", "drug", "dept", "eslite", "mcd"], "except_channels": [], "rate": 0, "rate_by": {"level": {"L1": 2, "L2": 3, "L3": 3.3}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "直接刷卡或 Apple Pay 才算，LINE Pay、街口不算"}, {"id": "cube-trip-2027h1", "card_id": "cube", "kind": "base", "plan": "方案三", "title": "指定通路", "channels": ["hsr", "taxi", "airline", "ota", "hotel", "os_kr", "os_jp", "os_th", "os_asia", "os_other", "suica"], "except_channels": [], "rate": 0, "rate_by": {"level": {"L1": 2, "L2": 3, "L3": 3.3}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "國內飯店只剩指定集團（甲銀行、萬豪、晶華、洲際、寒舍、雲朗、煙波、長榮、老爺等）"}, {"id": "cube-pick-2027h1", "card_id": "cube", "kind": "base", "plan": "方案四", "title": "指定通路", "channels": ["family", "cpc", "parking"], "except_channels": [], "rate": 2, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "全家限實體門市"}, {"id": "cube-fpc-2027h1", "card_id": "cube", "kind": "base", "plan": "方案五", "title": "指定通路", "channels": ["fpc", "seven", "family"], "except_channels": [], "rate": 2, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "加油要用實體卡或 Apple Pay"}, {"id": "cube-pxpay-2027h1", "card_id": "cube", "kind": "base", "plan": "全支付", "title": "指定通路", "channels": ["pxmart", "pxpay"], "except_channels": [], "rate": 2, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "要用全支付或 PX Pay 綁 甲卡，直接刷卡沒有"}, {"id": "cube-fixed-2027h1", "card_id": "cube", "kind": "info", "plan": "方案八", "title": "一般消費 1.2%、海外實體 2.5%", "channels": ["general", "ecom", "os_other"], "except_channels": [], "rate": 0, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2027-01-01", "end_date": "2027-06-30", "note": "不想每次切換方案時的選擇，換過去後期間內有變更限制，所以沒有列入比較"}, {"id": "j-jkt-2026", "card_id": "j", "kind": "base", "plan": "", "title": "日韓泰消費", "channels": ["os_jp", "os_kr", "os_th", "suica"], "except_channels": [], "rate": 0, "rate_by": {"ebill": {"yes": 3, "no": 0.5}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-04-01", "end_date": "2026-12-31", "note": ""}, {"id": "j-base-2026", "card_id": "j", "kind": "base", "plan": "", "title": "一般消費", "channels": ["*"], "except_channels": ["seven", "family", "pxmart", "stream", "utility", "insure", "easycard", "os_jp", "os_kr", "os_th", "suica", "pxpay"], "rate": 0, "rate_by": {"ebill": {"yes": 1, "no": 0.5}}, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-04-01", "end_date": "2026-12-31", "note": ""}, {"id": "j-insure-2026", "card_id": "j", "kind": "base", "plan": "", "title": "保費", "channels": ["insure"], "except_channels": [], "rate": 0.5, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-01-01", "end_date": "2026-12-31", "note": ""}, {"id": "j-jktplus-2026q4", "card_id": "j", "kind": "bonus", "plan": "", "title": "日韓泰加碼", "channels": ["os_jp", "os_kr", "os_th"], "except_channels": [], "rate": 3, "rate_by": null, "cond": null, "flat": null, "min_amt": 1000, "cap": 1000, "cap_period": "每季", "needs_reg": true, "reg_until": "2026-12-31", "start_date": "2026-10-01", "end_date": "2026-12-31", "note": "限當地實體店，登錄限量"}, {"id": "j-suica-2026q4", "card_id": "j", "kind": "bonus", "plan": "", "title": "日本交通卡加碼", "channels": ["suica"], "except_channels": [], "rate": 7, "rate_by": null, "cond": null, "flat": null, "min_amt": 2000, "cap": 200, "cap_period": "每戶", "needs_reg": true, "reg_until": "2026-12-31", "start_date": "2026-10-01", "end_date": "2026-12-31", "note": "Apple Pay 儲值，登錄限量"}, {"id": "j-asia-2026", "card_id": "j", "kind": "bonus", "plan": "", "title": "亞洲精選 $300 即享券", "channels": ["os_asia"], "except_channels": [], "rate": 0, "rate_by": null, "cond": null, "flat": 300, "min_amt": 6000, "cap": 300, "cap_period": "每月", "needs_reg": true, "reg_until": "2026-12-31", "start_date": "2026-04-01", "end_date": "2026-12-31", "note": "當月累積滿額送，登錄限量"}, {"id": "momo-shop-2026q4", "card_id": "momo", "kind": "base", "plan": "", "title": "momo 站內", "channels": ["momo"], "except_channels": [], "rate": 3, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": 2000, "cap_period": "每期帳單", "needs_reg": false, "reg_until": null, "start_date": "2026-10-01", "end_date": "2026-12-31", "note": "回饋是 mo 幣，要先驗證 momo 帳戶。分期沒有回饋，用 LINE Pay 只有 1%"}, {"id": "momo-base-2026", "card_id": "momo", "kind": "base", "plan": "", "title": "一般消費", "channels": ["*"], "except_channels": ["momo", "seven", "family", "pxmart", "stream", "utility", "insure", "parking", "easycard", "pxpay"], "rate": 1, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-04-01", "end_date": "2026-12-31", "note": ""}, {"id": "momo-insure-2026", "card_id": "momo", "kind": "base", "plan": "", "title": "保費", "channels": ["insure"], "except_channels": [], "rate": 0.5, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-04-01", "end_date": "2026-12-31", "note": ""}, {"id": "momo-brand-2026q4", "card_id": "momo", "kind": "info", "plan": "", "title": "精選品牌最高再加 4%", "channels": ["momo"], "except_channels": [], "rate": 0, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-10-01", "end_date": "2026-12-31", "note": "單筆滿 300 元，限活動品牌，看商品頁標示"}, {"id": "eslite-base-2026h2", "card_id": "eslite", "kind": "base", "plan": "", "title": "一般消費", "channels": ["*"], "except_channels": ["seven", "family", "mcd", "pxmart", "pxpay", "parking", "utility", "easycard"], "rate": 0.3, "rate_by": null, "cond": null, "flat": null, "min_amt": null, "cap": null, "cap_period": "", "needs_reg": false, "reg_until": null, "start_date": "2026-07-01", "end_date": "2026-12-31", "note": ""}, {"id": "eslite-auto-2026h2", "card_id": "eslite", "kind": "bonus", "plan": "", "title": "丁銀行自動扣繳加碼", "channels": ["*"], "except_channels": ["seven", "family", "mcd", "pxmart", "pxpay", "parking", "utility", "easycard", "insure"], "rate": 2, "rate_by": null, "cond": {"autopay": ["yes"]}, "flat": null, "min_amt": null, "cap": 400, "cap_period": "每期帳單", "needs_reg": false, "reg_until": null, "start_date": "2026-07-01", "end_date": "2026-12-31", "note": ""}, {"id": "eslite-gold-2026h2", "card_id": "eslite", "kind": "bonus", "plan": "", "title": "誠品金卡加碼", "channels": ["eslite", "eslite_on"], "except_channels": [], "rate": 3.7, "rate_by": null, "cond": {"member": ["gold"]}, "flat": null, "min_amt": null, "cap": 1400, "cap_period": "每月", "needs_reg": false, "reg_until": null, "start_date": "2026-07-01", "end_date": "2026-12-31", "note": "結帳要出示誠品會員，分期不算"}, {"id": "eslite-black-2026h2", "card_id": "eslite", "kind": "bonus", "plan": "", "title": "誠品黑卡加碼", "channels": ["eslite", "eslite_on"], "except_channels": [], "rate": 4.7, "rate_by": null, "cond": {"member": ["black"]}, "flat": null, "min_amt": null, "cap": 4200, "cap_period": "每月", "needs_reg": false, "reg_until": null, "start_date": "2026-07-01", "end_date": "2026-12-31", "note": "結帳要出示誠品會員，分期不算"}, {"id": "eslite-easy-2026h2", "card_id": "eslite", "kind": "base", "plan": "", "title": "悠遊卡自動加值", "channels": ["easycard"], "except_channels": [], "rate": 10, "rate_by": null, "cond": null, "flat": null, "min_amt": 500, "cap": 50, "cap_period": "每月", "needs_reg": true, "reg_until": "2026-12-31", "start_date": "2026-07-01", "end_date": "2026-12-31", "note": "每月要到丁銀行官網登錄，還要先註冊悠遊付"}]};const ok=d=>Promise.resolve({data:d||[],error:null});return {auth:{onAuthStateChange(cb){cb('INITIAL_SESSION',{user:{id:'demo',email:'demo@example.com'}})},signOut(){}},from:t=>({select:()=>({range:()=>ok(JSON.parse(JSON.stringify(D[t]||[])))}),upsert:()=>ok(),update:()=>({eq:()=>ok()}),delete:()=>({eq:()=>ok()})})}}}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ECE9DF,#1F2124);--paper:light-dark(#F6F4EE,#282A2E);--white:light-dark(#FFFFFF,#323539);
+--line:light-dark(#5E5E5E,#A6A399);--line2:light-dark(#C9C4B7,#45484D);--soft:light-dark(#E2DED3,#36393E);
+--ink:light-dark(#2A2A2A,#EEEBE3);--sub:light-dark(#79756C,#A8A398);
+--navy:light-dark(#3B5884,#7F9CC8);--sky:light-dark(#A9C3DC,#2C3F5E);--night:light-dark(#3B5884,#2C3F5E);--moon:#EAD9A6;
+--panel:#232323;--card:#F6F4EE;--acc:light-dark(#C4654A,#E99A80);
+--shadow:0 2px 10px light-dark(#4a453a1a,#0006)}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.n,.q{font-family:"Quicksand","Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(18px,env(safe-area-inset-right,0px)) calc(130px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 10px}
+h1{font-size:24px;line-height:1.2;font-weight:700;margin:0;letter-spacing:.5px}
+h2{font-size:16px;font-weight:700;margin:26px 4px 10px;color:var(--ink)}
+.mon{display:flex;align-items:center;gap:6px;font-weight:600}
+.mon span{min-width:6.6em;text-align:center;font-size:15px}
+.rb{width:42px;height:42px;border-radius:50%;border:0;background:var(--white);color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow)}
+.rb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#note{background:var(--white);border-radius:18px;padding:10px 14px;font-size:14px;margin:0 0 12px;color:var(--sub)}
+/* 插畫場景 */
+.scene{display:block;width:calc(100% + 36px);margin:0 -18px -2px;height:auto}
+.ln{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.pane{transition:fill .6s}
+.jb{fill:var(--paper);stroke:var(--line);stroke-width:1.8}
+.jl{fill:var(--moon);transition:y .5s,height .5s}
+.lid{fill:var(--navy);stroke:var(--line);stroke-width:1.8}
+.dot{fill:var(--line)}
+.mo{fill:none;stroke:var(--line);stroke-width:2.2;stroke-linecap:round}
+/* 翻頁鐘 */
+.dev{position:relative;border:1.6px solid var(--line);border-radius:36px;padding:12px;background:var(--bg)}
+.pn{background:var(--panel);color:#F6F4EE;border-radius:26px;padding:16px 16px 14px}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.pt span{display:flex;align-items:center;gap:6px}
+.pt svg{width:18px;height:18px}
+.flip{container-type:inline-size;display:flex;justify-content:center;align-items:stretch;gap:5px;margin:14px 0 12px}
+.fd{position:relative;flex:1 1 0;max-width:64px;aspect-ratio:.7;background:var(--card);color:#232323;border-radius:7px;display:grid;place-items:center;font:600 min(54px,calc(100cqw / var(--n) * 1.02))/1 "Quicksand",sans-serif;overflow:hidden}
+.fd::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--panel)}
+.fs{flex:none;width:8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8%}
+.fs i{width:6px;height:6px;border-radius:50%;background:#bdb8ac}
+.pn.over .fd{color:var(--acc)}
+.pbar{height:6px;border-radius:9px;background:#ffffff2e;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--card);border-radius:inherit;transition:width .4s}
+.pn.over .pbar i{background:#E99A80}
+.ps{display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.85;margin-top:8px}
+.hint2{margin:12px 6px 0;font-size:14px;color:var(--sub)}
+#hOther{font-size:14px;color:var(--sub);margin:6px 6px 0}
+/* 卡片與列表 */
+.box{background:var(--paper);border:1.4px solid var(--line2);border-radius:24px;padding:10px 14px}
+.ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1.4px solid var(--line2)}
+.ic svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.crow{display:grid;grid-template-columns:40px 2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.cb{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.cb i{display:block;height:100%;background:var(--navy);border-radius:inherit}
+.cb i.hi{background:var(--acc)}
+.cv{font-weight:700}
+.empty{color:var(--sub);text-align:center;padding:18px 8px;margin:0}
+.day{background:var(--paper);border:1.4px solid var(--line2);border-radius:24px;padding:2px 10px 8px;margin-bottom:12px}
+.dh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub);padding:10px 6px 2px}
+.item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:8px 6px;border-radius:16px;min-height:58px}
+.item:active,.item:hover{background:var(--soft)}
+.it{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.it b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ia{font-weight:700;white-space:nowrap}
+.pill{border:0;border-radius:99px;background:var(--white);color:var(--ink);font-weight:700;min-height:44px;padding:8px 18px;box-shadow:var(--shadow)}
+.pc{display:block;width:100%;text-align:left;background:var(--paper);border:1.4px solid var(--line2);border-radius:24px;padding:16px 18px;margin-bottom:12px}
+.pc:hover{background:var(--white)}
+.ptl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ptl h3{margin:0;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.ptl .n{font-weight:700;font-size:22px;white-space:nowrap}
+.pm{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:99px;border:1.2px solid var(--line2);background:var(--white);color:var(--ink);margin-right:6px}
+.lbar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:10px}
+.lbar i{display:block;height:100%;background:var(--navy);border-radius:inherit}
+.lbar.over i{background:var(--acc)}
+.pc.done{opacity:.7}
+.blank{text-align:center;padding:24px 12px}
+.blank svg{width:130px;height:auto}
+.blank p{color:var(--sub);margin:8px auto 16px;max-width:22em}
+.back{border:0;background:none;font-weight:700;min-height:44px;padding:0 6px 0 0}
+.pdh{background:var(--paper);border:1.4px solid var(--line2);border-radius:28px;padding:18px 20px}
+.pdh .lab{font-size:14px;color:var(--sub);margin:0}
+.pdh h1{margin:6px 0 4px}
+.pdh .big{font-size:40px;font-weight:700;line-height:1.1;margin:4px 0 6px}
+.pdh .hs{font-size:14px;color:var(--sub);margin:8px 0 0}
+/* 底部列 */
+nav{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:18px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.navin{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;align-items:center;gap:4px}
+nav .tb{border:0;background:none;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border-radius:14px}
+nav .tb[aria-current=page]{color:var(--ink);font-weight:700}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#fab{border:0;border-radius:99px;background:var(--white);color:var(--ink);font-weight:700;font-size:16px;padding:0 22px;min-height:58px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px light-dark(#4a453a26,#0008)}
+#fab svg{width:28px;height:28px;stroke:var(--ink)}
+/* 表單 */
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,28,24,.4)}
+.panel{background:var(--bg);width:100%;max-width:520px;border-radius:30px 30px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:94vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.pbar i,.jl{transition:none}}
+.grip{width:42px;height:5px;border-radius:9px;background:var(--line2);margin:0 auto 12px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.ph h3{margin:0;font-size:20px;font-weight:700}
+.amt{display:flex;align-items:baseline;gap:6px;background:var(--white);border-radius:22px;padding:10px 18px;margin-bottom:14px;border:1.6px solid transparent}
+.amt:focus-within{border-color:var(--line)}
+.amt span{font:700 26px Quicksand,sans-serif;color:var(--sub)}
+.amt input{border:0;background:none;font:700 40px/1.2 Quicksand,sans-serif;width:100%;outline:none;padding:0}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;margin-bottom:6px}
+.chip{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border:1.6px solid transparent;border-radius:18px;background:var(--paper);font-size:14px}
+.chip .ic{width:36px;height:36px}
+.chip.on{border-color:var(--line);background:var(--white);font-weight:700}
+.f{display:block;font-size:14px;color:var(--sub);margin:12px 4px 4px}
+.t{width:100%;font-size:16px;padding:11px 16px;border-radius:18px;border:1.4px solid var(--line2);background:var(--white);min-height:48px;appearance:none;-webkit-appearance:none}
+.t:focus{outline:none;border-color:var(--line)}
+select.t{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:46px;border-radius:99px;border:1.6px solid transparent;background:var(--paper)}
+.seg button.on{border-color:var(--line);background:var(--white);font-weight:700}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--white);border-radius:20px;padding:12px 16px;margin-top:12px;min-height:58px;cursor:pointer}
+.sw span{display:flex;flex-direction:column}.sw small{color:var(--sub);font-size:13px}
+.sw input{flex:none;width:24px;height:24px;accent-color:var(--navy)}
+.btn{display:block;min-height:50px;border-radius:99px;border:0;font-weight:700;padding:12px 18px;background:var(--panel);color:#F6F4EE;width:100%}
+.btn.gh{background:var(--white);color:var(--ink);box-shadow:var(--shadow)}
+.btn.wa{background:none;color:var(--acc)}
+.btn.dg{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.55}
+.acts{display:grid;gap:8px;margin-top:16px}
+.err{color:var(--acc);font-size:14px;min-height:1.2em;margin:8px 4px 0}
+.conf{background:var(--white);border-radius:20px;padding:14px;margin-top:12px}
+.conf p{margin:0 0 10px}
+.hint{font-size:14px;color:var(--sub);margin:10px 4px 4px}
+.stk{display:grid;gap:10px}
+.stk p{margin:4px 2px 6px}
+/* 圖表 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.tiles div{background:var(--paper);border:1.4px solid var(--line2);border-radius:20px;padding:12px 12px 10px;display:flex;flex-direction:column}
+.tiles span{font-size:13px;color:var(--sub)}
+.tiles b{font-weight:700;font-size:clamp(17px,5vw,22px);line-height:1.2;overflow-wrap:anywhere}
+.ch{padding:14px 16px 16px;margin-top:12px}
+.ch h3{margin:0;font-size:16px;font-weight:700}
+.cap{margin:4px 0 10px;font-size:14px;color:var(--sub);min-height:1.5em}
+.cap b{color:var(--ink)}
+#c1{display:block;width:100%;height:210px;touch-action:pan-y;cursor:crosshair}
+#c1 text{font:600 12px Quicksand,"Noto Sans TC",sans-serif;fill:var(--sub)}
+#c1 .lb{fill:var(--ink);font-weight:700}
+.cols{position:relative;display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1.5px solid var(--line2)}
+.cols button{flex:1 1 0;height:100%;border:0;padding:0;background:none;position:relative;border-radius:4px 4px 0 0}
+.cols button i{position:absolute;left:0;right:0;bottom:0;background:var(--navy);border-radius:4px 4px 0 0}
+.cols button.hi i{background:var(--acc)}
+.cols button.sel{background:var(--soft)}
+.cols .lim{position:absolute;left:0;right:0;border-top:2px dashed var(--sub);pointer-events:none}
+.cols .lim span{position:absolute;right:0;top:-22px;font-size:12px;color:var(--sub);background:var(--paper);padding:0 4px;border-radius:6px}
+.xl{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px}
+.wrow{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.cyc{display:flex;gap:8px;align-items:flex-end;height:170px;padding-top:22px}
+.cyc div{flex:1 1 0;height:100%;position:relative}
+.cyc i{position:absolute;left:14%;right:14%;bottom:0;background:var(--navy);border-radius:5px 5px 0 0}
+.cyc i.hi{background:var(--acc)}
+.cyc i.now{outline:3px solid var(--soft)}
+.cyc u{position:absolute;left:4%;right:4%;border-top:2px dashed var(--sub)}
+.cyc span{position:absolute;left:-6px;right:-6px;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
+.cycx{display:flex;gap:8px;margin-top:6px}.cycx span{flex:1 1 0;text-align:center;font-size:12px;color:var(--sub)}
+.cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+/* 刷哪張卡 */
+.cgo{display:flex;align-items:center;gap:12px;width:100%;border:1.4px solid var(--line2);background:var(--white);border-radius:22px;padding:10px 16px;margin-top:14px;min-height:60px;text-align:left;font-weight:700;box-shadow:var(--shadow)}
+.cgo .ic{background:var(--paper)}
+.cgo span:nth-child(2){flex:1}
+.cgo small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.kq{margin-bottom:12px}
+.kg{font-size:14px;color:var(--sub);margin:16px 4px 8px;font-weight:700}
+.kcs{display:flex;flex-wrap:wrap;gap:8px}
+.kc{border:1.6px solid transparent;border-radius:99px;background:var(--paper);min-height:44px;padding:8px 15px;font-size:15px}
+.kc.on{border-color:var(--line);background:var(--white);font-weight:700}
+.kres{background:var(--paper);border:1.4px solid var(--line2);border-radius:24px;padding:14px;margin-bottom:6px}
+.kres>h2{margin:0 2px 2px}
+.kres .hint{margin:0 2px 8px}
+.k1{background:var(--panel);color:#F6F4EE;border-radius:20px;padding:14px 16px;margin-top:8px}
+.k1 .kt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.k1 b{font-size:21px}
+.k1 .n{font-size:30px;font-weight:700;white-space:nowrap}
+.k1 p{margin:6px 0 0;font-size:14px;opacity:.88}
+.k1 .sw1{display:inline-block;margin-top:8px;background:#F6F4EE;color:#232323;border-radius:99px;padding:3px 14px;font-weight:700;font-size:15px;opacity:1}
+.k2{padding:12px 4px 4px;border-top:1.4px solid var(--line2);margin-top:12px}
+.k2+.k2{margin-top:8px}
+.k2 .kt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.k2 p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.kr{border:1.4px solid currentColor;background:none;border-radius:99px;min-height:44px;padding:6px 16px;margin-top:8px;font-size:14px;font-weight:700}
+.kam{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;align-items:center}
+.kam .kc{background:var(--bg);padding:8px 13px}
+.kam .kc.on{background:var(--white)}
+.kam input{flex:1 1 110px;width:auto;min-height:44px;padding:8px 14px}
+.kset .f{margin-top:14px}
+.kset .stk2{display:grid;gap:8px}
+.kset .stk2 button{min-height:46px;border-radius:18px;border:1.6px solid transparent;background:var(--bg);padding:8px 14px;text-align:left}
+.kset .stk2 button.on{border-color:var(--line);background:var(--white);font-weight:700}
+.kfoot{font-size:13px;color:var(--sub);margin:18px 4px 0}
+.kfoot a{color:inherit;display:inline-block;padding:4px 0}
+/* 登入 */
+#v-login .box{padding:18px 18px 20px;margin-top:6px}
+#v-login h1{font-size:28px;margin:4px 0 2px}
+.linkb{border:0;background:none;color:var(--sub);text-decoration:underline;min-height:44px;font-size:14px}
+#toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--panel);color:#F6F4EE;border-radius:99px;padding:6px 6px 6px 20px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);min-height:48px;box-shadow:0 8px 22px rgba(40,34,28,.25)}
+#tMsg{padding:6px 12px 6px 0}
+#tUndo{background:none;border:0;color:#F6F4EE;text-decoration:underline;font-weight:700;min-height:40px;padding:0 14px}
+</style>
+</head>
+<body>
+<div id="app">
+<p id="note" hidden></p>
+
+<section id="v-login" hidden>
+  <svg class="scene" id="lScene" viewBox="0 0 360 200" aria-hidden="true"></svg>
+  <div class="box">
+    <h1>小荷包記帳</h1>
+    <p class="hint" style="margin:0 0 6px">用旅行手帳的帳號登入，同一組 Email 和密碼。</p>
+    <label class="f" for="lEmail">Email</label>
+    <input class="t" id="lEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" placeholder="you@example.com">
+    <div id="lPwW"><label class="f" for="lPw">密碼</label><input class="t" id="lPw" type="password" autocomplete="current-password"></div>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="btn" id="lGo" style="margin-top:6px">登入</button>
+    <p class="hint" id="lSent" hidden>信寄出了。用這台裝置的瀏覽器點信裡的連結就會登入。</p>
+    <button class="linkb" id="lMode">忘記密碼？改寄登入信</button>
+  </div>
+</section>
+
+<section id="v-home" hidden>
+  <header class="top">
+    <h1>小荷包</h1>
+    <div class="mon"><button class="rb" id="mPrev" aria-label="上一期"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="mLbl"></span><button class="rb" id="mNext" aria-label="下一期"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </header>
+  <svg class="scene" id="hScene" viewBox="0 0 360 200" aria-hidden="true"></svg>
+  <div class="dev">
+    <div class="pn" id="pn">
+      <div class="pt"><span id="pL"></span><span id="pR" class="q"></span></div>
+      <div class="flip" id="flip" role="img"></div>
+      <div class="pbar" role="progressbar" aria-label="這一期預算用掉的比例" id="hBarW"><i id="hBar" style="width:0"></i></div>
+      <div class="ps q"><span id="hSpent"></span><span id="hPct"></span></div>
+    </div>
+  </div>
+  <p class="hint2" id="hDay"></p>
+  <p id="hOther" hidden></p>
+  <button class="cgo" id="goCard" hidden><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/></svg></span><span>刷哪張卡？<small>點消費的地方，看哪張回饋高</small></span><span aria-hidden="true">›</span></button>
+  <h2>花在哪裡</h2>
+  <div class="box" id="hCats"></div>
+  <h2>明細</h2>
+  <div id="hList"></div>
+</section>
+
+<section id="v-card" hidden>
+  <header class="top"><button class="back" id="kBack">‹ 本期</button><h1>刷哪張卡</h1></header>
+  <div id="kSetTop"></div>
+  <div id="kRes"></div>
+  <input class="t kq" id="kQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="找店名，例如：蝦皮、高鐵" aria-label="找店名">
+  <div id="kList"></div>
+  <div id="kSetBot"></div>
+  <div id="kFoot" class="kfoot"></div>
+</section>
+
+<section id="v-chart" hidden>
+  <header class="top">
+    <h1>圖表</h1>
+    <div class="mon"><button class="rb" id="cPrev" aria-label="上一期"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="cLbl"></span><button class="rb" id="cNext" aria-label="下一期"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </header>
+  <div class="box ch" style="margin-top:0">
+    <h3>預算進度</h3>
+    <p class="cap" id="c1cap"></p>
+    <svg id="c1" role="img" aria-label="這一期累計花費和預算進度線"></svg>
+  </div>
+  <h2>花費分布</h2>
+  <div class="seg" id="cInc"><button type="button" data-i="0">計入月預算</button><button type="button" data-i="1">全部（含小專案）</button></div>
+  <div class="tiles"><div><span>已花</span><b class="n" id="kSp"></b></div><div><span>平均每天</span><b class="n" id="kAvg"></b></div><div><span>筆數</span><b class="n" id="kCnt"></b></div></div>
+  <div class="box ch"><h3>花在哪裡</h3><p class="cap" id="c3cap"></p><div id="c3"></div></div>
+  <div class="box ch"><h3>每天花多少</h3><p class="cap" id="c2cap"></p><div class="cols" id="c2"></div><div class="xl" id="c2x"></div></div>
+  <div class="box ch"><h3>星期幾花最多</h3><p class="cap" id="c4cap"></p><div id="c4"></div></div>
+  <h2>長期來看</h2>
+  <div class="box ch" style="margin-top:0"><h3>最近 6 期</h3><p class="cap" id="c5cap"></p><div class="cyc" id="c5"></div><div class="cycx" id="c5x"></div></div>
+  <div class="box ch" id="c6w"><h3>各小專案總花費</h3><p class="cap">每個專案從開始到現在的全部花費</p><div id="c6"></div></div>
+</section>
+
+<section id="v-proj" hidden>
+  <header class="top"><h1>小專案</h1><button class="pill" id="pNew">＋ 新專案</button></header>
+  <div id="pList"></div>
+</section>
+
+<section id="v-pd" hidden>
+  <header class="top"><button class="back" id="pdBack">‹ 小專案</button><button class="pill" id="pdEdit">編輯專案</button></header>
+  <div class="pdh" id="pdHero">
+    <p class="lab" id="pdMeta"></p>
+    <h1 id="pdName"></h1>
+    <p class="big n" id="pdSpent">$0</p>
+    <div class="lbar" id="pdBarW"><i id="pdBar" style="width:0"></i></div>
+    <p class="hs n" id="pdSub"></p>
+  </div>
+  <h2>花在哪裡</h2>
+  <div class="box" id="pdCats"></div>
+  <h2>明細</h2>
+  <div id="pdList"></div>
+</section>
+
+<section id="v-set" hidden>
+  <header class="top"><h1>設定</h1></header>
+  <div class="box" style="padding:12px 16px 16px">
+    <label class="f" for="sBud">每月預算</label>
+    <input class="t n" id="sBud" inputmode="numeric" autocomplete="off">
+    <label class="f" for="sDay">每期從每月幾號開始</label>
+    <select class="t" id="sDay"></select>
+    <label class="f" for="sCur" id="sCurL">這一期的預算</label>
+    <input class="t n" id="sCur" inputmode="numeric" autocomplete="off" placeholder="和每月預算一樣">
+    <p class="hint">這一期的預算只在這一期用，留空就用每月預算。</p>
+    <button class="btn" id="sSave" style="margin-top:12px">儲存</button>
+    <p class="hint">小專案預設「另外計算」，不佔每月預算。想計入的專案，可以在專案裡打開「計入每月預算」。</p>
+  </div>
+  <h2>帳號</h2>
+  <div class="box stk" style="padding:14px 16px 16px">
+    <p id="sAcct"></p>
+    <p id="sMode" class="hint" style="margin:0"></p>
+    <button class="btn gh" id="sOut">登出</button>
+  </div>
+  <h2>資料</h2>
+  <div class="box stk" style="padding:14px 16px 16px">
+    <button class="btn gh" id="sCsv">複製全部明細（CSV）</button>
+    <button class="btn wa" id="sClr">清除所有資料</button>
+  </div>
+</section>
+</div>
+
+<nav id="tabs">
+  <div class="navin">
+    <button class="tb" data-v="home" aria-current="page"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="4"/><path d="M8 4h8M10 11h4"/></svg>本期</button>
+    <button class="tb" data-v="chart"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 17v-5M12 17V6M17 17v-8"/></svg>圖表</button>
+    <button id="fab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>記一筆</button>
+    <button class="tb" data-v="proj"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg>小專案</button>
+    <button class="tb" data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>設定</button>
+  </div>
+</nav>
+
+<div id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true">
+    <div class="grip"></div>
+    <form id="fExp" hidden novalidate>
+      <div class="ph"><h3 id="eTitle">記一筆</h3><button type="button" class="rb" data-close aria-label="關閉">✕</button></div>
+      <label class="amt"><span>$</span><input id="eAmt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="金額"></label>
+      <div class="chips" id="eCats"></div>
+      <div class="r2">
+        <div><label class="f" for="eDate">日期</label><input class="t" type="date" id="eDate"></div>
+        <div><label class="f" for="eProj">記在</label><select class="t" id="eProj"></select></div>
+      </div>
+      <label class="f" for="eNote">備註</label><input class="t" id="eNote" maxlength="40" autocomplete="off" placeholder="例如：午餐便當">
+      <p class="err" id="eErr"></p>
+      <div class="acts"><button class="btn" type="submit">儲存</button><button class="btn wa" type="button" id="eDel">刪除這筆</button></div>
+    </form>
+    <form id="fPrj" hidden novalidate>
+      <div class="ph"><h3 id="pTitle">新專案</h3><button type="button" class="rb" data-close aria-label="關閉">✕</button></div>
+      <label class="f" for="pName">名稱</label><input class="t" id="pName" maxlength="30" autocomplete="off" placeholder="例如：中秋烤肉">
+      <span class="f">類型</span>
+      <div class="seg" id="pKind"><button type="button" data-k="節日">節日</button><button type="button" data-k="活動">活動</button><button type="button" data-k="出遊">出遊</button></div>
+      <div class="r2">
+        <div><label class="f" for="pS">開始</label><input class="t" type="date" id="pS"></div>
+        <div><label class="f" for="pE">結束</label><input class="t" type="date" id="pE"></div>
+      </div>
+      <label class="f" for="pB">專案預算（可不填）</label><input class="t n" id="pB" inputmode="numeric" autocomplete="off" placeholder="不設預算">
+      <label class="sw"><span>計入每月預算<small>打開後，這個專案的花費也會計入每月預算</small></span><input type="checkbox" id="pIn"></label>
+      <label class="sw" id="pDoneW"><span>已結束<small>結束的專案不會出現在記帳的選單裡</small></span><input type="checkbox" id="pDone"></label>
+      <p class="err" id="pErr"></p>
+      <div class="acts"><button class="btn" type="submit">儲存</button><button class="btn wa" type="button" id="pDel">刪除這個專案</button></div>
+      <div class="conf" id="pConf" hidden><p id="pConfT"></p><div class="r2"><button class="btn gh" type="button" id="pNo">取消</button><button class="btn dg" type="button" id="pYes">確定刪除</button></div></div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" hidden role="status"><span id="tMsg"></span><button id="tUndo" hidden>復原</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2});
+const money=n=>'$'+nf.format(Math.round((+n||0)*100)/100);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const WK='日一二三四五六';
+const pdt=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const dLabel=s=>{const d=pdt(s);return `${d.getMonth()+1}月${d.getDate()}日 週${WK[d.getDay()]}`};
+const short=s=>{const d=pdt(s);return `${d.getMonth()+1}/${d.getDate()}`};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num=v=>parseFloat(String(v||'').replace(/[,\s$＄]/g,''));
+const readLS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const writeLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const CATS=[
+['餐飲','<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4c0 2 1.6 2 1.6 4M13.4 4c0 2 1.6 2 1.6 4"/>'],
+['交通','<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 20v-3M16 20v-3"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>'],
+['購物','<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/>'],
+['服飾','<path d="M9 4l-5 3 2 4 2-1v10h8V10l2 1 2-4-5-3c-.5 1.4-1.6 2.2-3 2.2S9.5 5.4 9 4z"/>'],
+['生活','<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'],
+['娛樂','<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>'],
+['住宿','<path d="M3 18V7M3 14h18v4M21 14v-1.5A3.5 3.5 0 0 0 17.5 9H11v5"/><circle cx="7" cy="11" r="2"/>'],
+['禮物','<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/>'],
+['醫療','<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/>'],
+['其他','<circle cx="6.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="17.5" cy="12" r="1.3"/>']];
+const CI=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const icon=n=>{const c=CI[n]||CI['其他'];return `<span class="ic"><svg viewBox="0 0 24 24">${c[1]}</svg></span>`};
+
+/* ---------- 插畫 ---------- */
+const night=()=>{const h=new Date().getHours();return h<6||h>=18};
+const moonSvg=(cx,cy,r)=>`<path d="M${cx+r*.35} ${cy-r}A${r} ${r} 0 1 0 ${cx+r} ${cy+r*.25}A${r*.78} ${r*.78} 0 0 1 ${cx+r*.35} ${cy-r}z" fill="var(--moon)"/>`;
+function sceneSvg(withJar,desk){
+  const nt=night(),pane=nt?'var(--night)':'var(--sky)';
+  const sky=nt?moonSvg(52,62,16)+'<circle cx="150" cy="40" r="1.4" fill="var(--moon)"/><circle cx="178" cy="78" r="1" fill="var(--moon)"/>'
+    :'<circle cx="56" cy="60" r="15" fill="var(--moon)"/><path class="lt" d="M120 50h26M128 58h30" style="stroke:#fff;opacity:.8"/>';
+  let s=`<rect class="pane" x="-2" y="-2" width="104" height="126" fill="${pane}"/><rect class="pane" x="110" y="-2" width="104" height="126" fill="${pane}"/>${sky}
+  <path class="ln" d="M-2 124h104V-2M110-2v126h104V-2M-2 124v8h232v-8h-18"/>
+  <path class="ln" d="M300 0v28"/><path class="ln" d="M282 28h36l-5 30h-26z"/><path class="ln" d="M300 58c-10 14-26 18-34 30M300 58c4 16 18 22 22 38M300 58c-2 18-8 30-6 46"/>
+  <path class="ln" d="M266 88c-6-4-12-2-14 4 6 3 12 2 14-4zM322 96c6-5 13-3 14 3-6 3-12 2-14-3zM294 104c-6 2-8 8-4 12 5-2 7-7 4-12z"/>`;
+  if(withJar){
+    s+=`<defs><clipPath id="jc"><path d="M66 112h68c7 0 11 4 11 11v52c0 12-9 21-21 21H76c-12 0-21-9-21-21v-52c0-7 4-11 11-11z"/></clipPath></defs>
+    <path class="jb" d="M66 112h68c7 0 11 4 11 11v52c0 12-9 21-21 21H76c-12 0-21-9-21-21v-52c0-7 4-11 11-11z"/>
+    <rect id="jf" class="jl" clip-path="url(#jc)" x="40" y="198" width="120" height="0"/>
+    <path class="ln" d="M66 112h68c7 0 11 4 11 11v52c0 12-9 21-21 21H76c-12 0-21-9-21-21v-52c0-7 4-11 11-11z" style="stroke-width:1.8"/>
+    <path class="lt" d="M63 130v22"/>
+    <rect class="lid" x="70" y="96" width="60" height="18" rx="7"/><rect x="88" y="102" width="24" height="4.5" rx="2.2" fill="var(--paper)"/>
+    <circle class="dot" cx="88" cy="146" r="3.6"/><circle class="dot" cx="112" cy="146" r="3.6"/>
+    <path id="mouth" class="mo" d="M94 156q6 6 12 0"/>
+    <ellipse class="ln" cx="268" cy="192" rx="20" ry="5.5"/><path class="ln" d="M248 192v-6M288 192v-6"/><ellipse class="ln" cx="268" cy="186" rx="20" ry="5.5"/><path class="ln" d="M250 180v-6M286 180v-6"/><ellipse class="ln" cx="268" cy="174" rx="18" ry="5"/>`;
+  }
+  if(desk)s+='<path class="ln" d="M-2 197h364"/>';
+  return s;
+}
+
+/* ---------- 期別 ---------- */
+const S={exp:{},proj:{},set:{budget:20000,startDay:5,over:{}},ck:{cards:[],ch:[],rules:[]}};
+let view='home',openP=null,ready=false;
+const sDay=()=>Math.min(28,Math.max(1,parseInt(S.set.startDay)||1));
+const ym=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+const cycleOf=s=>{const d=pdt(s);return d.getDate()>=sDay()?ym(d):ym(new Date(d.getFullYear(),d.getMonth()-1,1))};
+const cRange=k=>{const[y,m]=k.split('-').map(Number),sd=sDay();return [new Date(y,m-1,sd),new Date(y,m,sd-1)]};
+const cDays=k=>{const[s,e]=cRange(k),a=[];for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))a.push(ymd(d));return a};
+const cLabel=k=>{const[s,e]=cRange(k);return sDay()===1?`${s.getFullYear()}年${s.getMonth()+1}月`:`${s.getMonth()+1}/${s.getDate()}–${e.getMonth()+1}/${e.getDate()}`};
+const kShift=(k,n)=>{const[y,m]=k.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
+const isOver=k=>!!(S.set.over&&+S.set.over[k]>0);
+const budgetFor=k=>isOver(k)?+S.set.over[k]:(+S.set.budget||0);
+let cur=cycleOf(today());
+
+const exps=()=>Object.values(S.exp);
+const counts=e=>{const p=e.proj&&S.proj[e.proj];return !p||!!p.inMonthly};
+const sum=a=>a.reduce((t,e)=>t+(+e.amt||0),0);
+const range=p=>p.start&&p.end?`${short(p.start)}–${short(p.end)}`:p.start?`${short(p.start)} 起`:'';
+
+/* ---------- 雲端（旅行手帳同一個 Supabase、同一組帳號） ---------- */
+const SB_URL='https://gshfghsnypgvhrmjkdit.supabase.co',SB_KEY='sb_publishable_gfs6FbkPI4wvgO2FgkbyJQ_sTIUe7Rm';
+const sb=(window.supabase&&typeof window.supabase.createClient==='function')
+  ?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'xhb-auth'}}):null;
+const TBL={exp:'xhb_expenses',proj:'xhb_projects',set:'xhb_settings'};
+const toRow={
+  exp:e=>({id:e.id,amt:+e.amt,cat:e.cat||'其他',note:e.note||'',date:e.date,proj_id:e.proj||null,ts:e.ts||null}),
+  proj:p=>({id:p.id,name:p.name,kind:p.kind||'活動',start_date:p.start||null,end_date:p.end||null,budget:+p.budget||0,in_monthly:!!p.inMonthly,done:!!p.done,ts:p.ts||null}),
+  set:(s,uid)=>({user_id:uid,budget:+s.budget||0,start_day:parseInt(s.startDay)||1,overrides:s.over||{}})};
+const fromRow={
+  exp:r=>({id:r.id,amt:+r.amt,cat:r.cat,note:r.note||'',date:r.date,proj:r.proj_id||'',ts:+r.ts||0}),
+  proj:r=>({id:r.id,name:r.name,kind:r.kind,start:r.start_date||'',end:r.end_date||'',budget:+r.budget||0,inMonthly:!!r.in_monthly,done:!!r.done,ts:+r.ts||0}),
+  set:r=>({budget:+r.budget,startDay:r.start_day,over:r.overrides||{}})};
+let user=null,status=sb?'connecting':'none',outbox=readLS('xhb-outbox',[]),flushing=false,retryT=null;
+const saveCache=()=>{if(user)writeLS('xhb-cache',{uid:user.id,S});writeLS('xhb-outbox',outbox)};
+function overlay(){for(const o of outbox){if(o.k==='set'){S.set={...S.set,...o.row};continue}
+  if(o.op==='del')delete S[o.k][o.id];else S[o.k][o.id]={...o.row}}}
+function queue(k,id,op,row){outbox=outbox.filter(o=>!(o.k===k&&o.id===id));outbox.push({k,id,op,row:row&&JSON.parse(JSON.stringify(row))});saveCache();flush()}
+function later(){if(status==='live')status='offline';showStatus();clearTimeout(retryT);retryT=setTimeout(()=>load().then(flush),15000)}
+async function flush(){
+  if(!sb||!user||flushing||!outbox.length)return;flushing=true;
+  try{
+    while(outbox.length){
+      const o=outbox[0],T=TBL[o.k];let res;
+      try{
+        res=o.op==='del'?await sb.from(T).delete().eq('id',o.id)
+          :o.k==='set'?await sb.from(T).upsert(toRow.set(o.row,user.id),{onConflict:'user_id'})
+          :await sb.from(T).upsert(toRow[o.k](o.row),{onConflict:'id'});
+      }catch(e){res={error:{message:String(e)}}}
+      const err=res&&res.error;
+      if(!err){outbox.shift();saveCache();continue}
+      if(typeof err.code==='string'&&/^[0-9A-Z]{5}$/.test(err.code)){outbox.shift();saveCache();toast('有一筆修改雲端不接受，沒存到');continue}
+      later();break;
+    }
+  }finally{flushing=false;showStatus()}
+}
+async function fetchAll(t){
+  const all=[];for(let f=0;;f+=1000){const{data,error}=await sb.from(t).select('*').range(f,f+999);if(error)throw error;all.push(...data);if(data.length<1000)break}
+  return all;
+}
+async function load(){
+  if(!sb||!user)return;
+  try{
+    const [e,p,s]=await Promise.all([fetchAll(TBL.exp),fetchAll(TBL.proj),fetchAll(TBL.set)]);
+    S.exp=Object.fromEntries(e.map(r=>[r.id,fromRow.exp(r)]));
+    S.proj=Object.fromEntries(p.map(r=>[r.id,fromRow.proj(r)]));
+    if(s[0])S.set={...S.set,...fromRow.set(s[0])};
+    overlay();ready=true;status='live';saveCache();showStatus();render();loadCards();
+  }catch(err){if(!ready)status='slow';later();render()}
+}
+/* 信用卡優惠：每月由排程寫進雲端，這裡只讀；失敗就用上次的，不影響記帳 */
+async function loadCards(){
+  try{
+    const [c,h,r]=await Promise.all([fetchAll('xhb_cards'),fetchAll('xhb_card_channels'),fetchAll('xhb_card_rules')]);
+    const by=(a,b)=>a.sort-b.sort;
+    S.ck={cards:c.sort(by),ch:h.sort(by),rules:r};saveCache();
+    if(view==='card'||view==='home')render();
+  }catch(e){}
+}
+async function onUser(u){
+  if(user&&user.id===u.id)return;
+  user=u;
+  const c=readLS('xhb-cache',null);
+  if(c&&c.uid===u.id&&c.S){S.exp=c.S.exp||{};S.proj=c.S.proj||{};S.set={...S.set,...(c.S.set||{})};if(c.S.ck)S.ck=c.S.ck;overlay();ready=true}
+  else if(c&&c.uid!==u.id){outbox=[];writeLS('xhb-outbox',[])}
+  cur=cycleOf(today());
+  status='connecting';go(view==='login'?'home':view);
+  await load();flush();
+}
+function showStatus(){
+  const n=outbox.length;
+  if(status==='offline'||status==='slow')note(n?`現在連不上網路，還有 ${n} 筆先存在這台手機，連上網會自動補上。`:'現在連不上網路，看到的是上次的資料。');
+  else if(status==='none')note('雲端元件沒有載入，請確認網路後重新整理。');
+  else note('');
+  if(view==='set')renderSet();
+}
+addEventListener('online',()=>{load().then(flush)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)load().then(flush)});
+
+function put(k,o){S[k][o.id]=o;render();queue(k,o.id,'set',o)}
+function del(k,id){delete S[k][id];render();queue(k,id,'del')}
+function putSet(o){S.set={...S.set,...o};render();queue('set','me','set',S.set)}
+function note(t){const n=$('#note');n.textContent=t||'';n.hidden=!t}
+
+/* ---------- 登入 ---------- */
+let linkMode=false;
+function renderLogin(){
+  $('#lScene').innerHTML=sceneSvg(true,true);const jf=$('#lScene #jf');if(jf){jf.setAttribute('y',154);jf.setAttribute('height',42)}
+  if(!$('#lEmail').value)$('#lEmail').value=readLS('xhb-login-email','')||'';
+  $('#lPwW').hidden=linkMode;$('#lGo').textContent=linkMode?'寄登入信給我':'登入';
+  $('#lMode').textContent=linkMode?'改用密碼登入':'忘記密碼？改寄登入信';
+}
+async function doLogin(){
+  const em=$('#lEmail').value.trim(),errEl=$('#lErr');errEl.textContent='';
+  if(!/^\S+@\S+\.\S+$/.test(em)){errEl.textContent='請填正確的 Email';return}
+  if(!sb){errEl.textContent='連不上網路，請稍後再試';return}
+  writeLS('xhb-login-email',em);
+  const b=$('#lGo');b.disabled=true;
+  try{
+    if(linkMode){
+      const{error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+      if(error)errEl.textContent=/rate|seconds/i.test(error.message||'')?'寄太頻繁了，等一分鐘再試':'登入信沒寄出去，等一下再試';else $('#lSent').hidden=false;
+    }else{
+      const pw=$('#lPw').value;if(!pw){errEl.textContent='請填密碼';return}
+      const{error}=await sb.auth.signInWithPassword({email:em,password:pw});
+      if(error)errEl.textContent='登入失敗，Email 或密碼不對。忘記密碼可以改寄登入信。';
+    }
+  }finally{b.disabled=false}
+}
+$('#lGo').addEventListener('click',doLogin);
+$('#lMode').addEventListener('click',()=>{linkMode=!linkMode;$('#lErr').textContent='';renderLogin()});
+['#lEmail','#lPw'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLogin()}}));
+if(sb)sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{
+  if(s&&s.user)onUser(s.user);
+  else if(ev==='SIGNED_OUT'||ev==='INITIAL_SESSION'){user=null;ready=false;status='signedout';go('login')}
+},0));
+
+/* ---------- 畫面 ---------- */
+function catRows(arr,el){
+  const t=sum(arr);
+  if(!t){el.innerHTML='<p class="empty">還沒有支出</p>';return}
+  const g={};arr.forEach(e=>{const c=CI[e.cat]?e.cat:'其他';g[c]=(g[c]||0)+(+e.amt||0)});
+  el.innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+    `<div class="crow">${icon(c)}<span>${esc(c)}</span><span class="cb"><i style="width:${(v/t*100).toFixed(1)}%"></i></span><span class="cv n">${money(v)}</span></div>`).join('');
+}
+function listRows(arr,el,empty,showP){
+  if(!ready){el.innerHTML='<p class="empty">讀取中…</p>';return}
+  if(!arr.length){el.innerHTML=`<div class="box"><p class="empty">${empty}</p></div>`;return}
+  const g={};arr.forEach(e=>(g[e.date]??=[]).push(e));
+  el.innerHTML=Object.keys(g).sort().reverse().map(d=>{
+    const it=g[d].sort((a,b)=>(b.ts||0)-(a.ts||0));
+    return `<div class="day"><div class="dh"><span>${esc(dLabel(d))}</span><span class="n">${money(sum(it))}</span></div>${it.map(e=>{
+      const p=showP&&e.proj&&S.proj[e.proj];
+      const sub=[e.note?e.cat:'',p?p.name:''].filter(Boolean).join(' · ');
+      return `<button class="item" data-e="${esc(e.id)}">${icon(e.cat)}<span class="it"><b>${esc(e.note||e.cat)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="ia n">${money(e.amt)}</span></button>`}).join('')}</div>`}).join('');
+}
+function flipHtml(v){
+  const s=Math.round(Math.abs(v)).toLocaleString('en-US');
+  let n=0;const h=[...s].map(c=>{if(c===','){n+=.25;return '<span class="fs"><i></i></span>'}n++;return `<span class="fd">${c}</span>`}).join('');
+  return {h,n};
+}
+let sceneNight=null;
+function renderHome(){
+  const nt=night();
+  if(sceneNight!==nt||!$('#hScene #jf')){$('#hScene').innerHTML=sceneSvg(true);sceneNight=nt}
+  $('#mLbl').textContent=cLabel(cur);
+  const inM=exps().filter(e=>cycleOf(e.date)===cur);
+  const mine=inM.filter(counts),other=sum(inM.filter(e=>!counts(e)));
+  const B=budgetFor(cur),sp=sum(mine),left=B-sp;
+  const r=B?Math.max(0,Math.min(1,left/B)):0;
+  const pn=$('#pn');pn.classList.toggle('over',left<0);
+  const ico=nt?'<svg viewBox="0 0 24 24">'+moonSvg(11,12,7).replace('var(--moon)','#EAD9A6')+'</svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#EAD9A6"/></svg>';
+  $('#pL').innerHTML=ico+(left<0?'超出預算':'還可以花');
+  const tm=cycleOf(today()),td=new Date();
+  $('#pR').textContent=cur===tm?`${td.getMonth()+1}/${td.getDate()} 週${WK[td.getDay()]}`:(cur<tm?'已結束':'還沒開始');
+  const f=flipHtml(ready?left:0),fl=$('#flip');fl.innerHTML=f.h;fl.style.setProperty('--n',Math.max(3,f.n));
+  fl.setAttribute('aria-label',(left<0?'超出預算 ':'還可以花 ')+money(Math.abs(left)));
+  $('#hBar').style.width=(B?Math.min(100,sp/B*100):0)+'%';
+  $('#hBarW').setAttribute('aria-valuenow',Math.round(B?sp/B*100:0));
+  $('#hSpent').textContent=`已花 ${money(sp)} ／ ${money(B)}`;
+  $('#hPct').textContent=B?Math.round(sp/B*100)+'%':'';
+  let dt='';
+  if(cur===tm){const dl=Math.round((cRange(cur)[1]-pdt(today()))/864e5)+1;
+    dt=left>0?`到 ${cLabel(cur).split('–')[1]||'月底'} 還有 ${dl} 天，每天約可花 ${money(Math.floor(left/dl))}`:`這一期還有 ${dl} 天，先省一點吧`}
+  else if(cur<tm)dt=`這一期共記了 ${mine.length} 筆`;else dt='這一期還沒開始';
+  $('#hDay').textContent=dt;
+  const jf=$('#hScene #jf');if(jf){const h=84*r;jf.setAttribute('y',196-h);jf.setAttribute('height',h)}
+  const mo=$('#hScene #mouth');if(mo)mo.setAttribute('d',left<0?'M94 160q6-5 12 0':r<.25?'M95 158h10':'M94 156q6 6 12 0');
+  const o=$('#hOther');o.hidden=!other;o.textContent=other?`另有小專案花費 ${money(other)}，另外計算，沒有計入上面的預算。`:'';
+  $('#goCard').hidden=!S.ck.cards.length;
+  catRows(mine,$('#hCats'));
+  listRows(mine,$('#hList'),'這一期還沒有記帳。按下方「記一筆」開始吧。',true);
+}
+
+function renderProjects(){
+  const el=$('#pList');
+  if(!ready){el.innerHTML='<p class="empty">讀取中…</p>';return}
+  const ps=Object.values(S.proj).sort((a,b)=>(!!a.done-!!b.done)||String(b.start||'').localeCompare(String(a.start||''))||(b.ts||0)-(a.ts||0));
+  if(!ps.length){el.innerHTML=`<div class="box blank"><svg viewBox="0 0 140 110" aria-hidden="true"><path class="ln" d="M10 100h120"/><rect class="jb" x="30" y="36" width="80" height="62" rx="14"/><path class="ln" d="M56 36V26a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v10M30 60h80"/><rect class="lid" x="62" y="54" width="16" height="12" rx="4"/></svg><p>出遊、過節或活動的花費，可以開一個小專案分開記，不會和日常開銷混在一起。</p><button class="pill" id="pNew2">＋ 開第一個專案</button></div>`;return}
+  el.innerHTML=ps.map(p=>{
+    const es=exps().filter(e=>e.proj===p.id),sp=sum(es),b=+p.budget||0;
+    const meta=[range(p),p.done?'已結束':''].filter(Boolean).join(' · ');
+    return `<button class="pc${p.done?' done':''}" data-p="${esc(p.id)}"><div class="ptl"><h3>${esc(p.name)}</h3><span class="n">${money(sp)}</span></div>
+    <p class="pm"><span class="badge">${esc(p.kind||'活動')}</span>${esc(meta)}</p>
+    ${b?`<div class="lbar${sp>b?' over':''}"><i style="width:${Math.min(100,sp/b*100).toFixed(1)}%"></i></div><p class="pm n">${sp>b?`超出專案預算 ${money(sp-b)}`:`專案預算 ${money(b)}，還剩 ${money(b-sp)}`}</p>`:''}
+    <p class="pm">${p.inMonthly?'計入每月預算':'另外計算'} · ${es.length} 筆</p></button>`}).join('');
+}
+
+function renderPD(){
+  const p=S.proj[openP];if(!p){if(ready)go('proj');return}
+  const es=exps().filter(e=>e.proj===p.id),sp=sum(es),b=+p.budget||0;
+  $('#pdName').textContent=p.name;
+  $('#pdMeta').textContent=[p.kind,range(p),p.inMonthly?'計入每月預算':'另外計算',p.done?'已結束':''].filter(Boolean).join(' · ');
+  $('#pdSpent').textContent=money(sp);
+  $('#pdBarW').classList.toggle('over',b>0&&sp>b);
+  $('#pdBarW').hidden=!b;$('#pdBar').style.width=(b?Math.min(100,sp/b*100):0)+'%';
+  $('#pdSub').textContent=b?(sp>b?`專案預算 ${money(b)}，超出 ${money(sp-b)}`:`專案預算 ${money(b)}，還剩 ${money(b-sp)}`)+` · ${es.length} 筆`:`共 ${es.length} 筆 · 沒有設專案預算`;
+  catRows(es,$('#pdCats'));
+  listRows(es,$('#pdList'),'這個專案還沒有花費。按下方「記一筆」，就會記在這個專案裡。',false);
+}
+
+function renderSet(){
+  const box=$('#v-set .box');
+  if(!box.contains(document.activeElement)){
+    $('#sBud').value=S.set.budget;
+    const sd=$('#sDay');if(!sd.options.length)sd.innerHTML=Array.from({length:28},(_,i)=>`<option value="${i+1}">${i+1} 號</option>`).join('');
+    sd.value=String(sDay());
+    const tk=cycleOf(today());$('#sCurL').textContent=`這一期的預算（${cLabel(tk)}）`;
+    $('#sCur').value=isOver(tk)?S.set.over[tk]:'';
+  }
+  $('#sAcct').textContent=user?`登入帳號：${user.email||''}`:'';
+  const n=outbox.length;
+  $('#sMode').textContent=status==='live'?(n?`還有 ${n} 筆正在存到雲端。`:'帳目存在雲端，和旅行手帳、習慣手帳是同一個帳號，換手機也看得到。'):status==='connecting'?'正在連線…':`現在連不上雲端${n?`，還有 ${n} 筆先存在這台手機`:''}，連上網會自動補上。`;
+}
+
+let cInc=readLS('xhb-inc',0)===1;
+let c2sel=-1;
+function hbar(v,max,hi){return `<span class="cb"><i class="${hi?'hi':''}" style="width:${max?(v/max*100).toFixed(1):0}%"></i></span>`}
+function renderChart(){
+  $('#cLbl').textContent=cLabel(cur);
+  $$('#cInc button').forEach(b=>{const on=(b.dataset.i==='1')===cInc;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const days=cDays(cur),inC=exps().filter(e=>cycleOf(e.date)===cur);
+  const counted=inC.filter(counts),arr=cInc?inC:counted;
+  const tdy=today(),tk=cycleOf(tdy);
+  const elapsed=cur===tk?days.indexOf(tdy)+1:cur<tk?days.length:0;
+  const sp=sum(arr);
+  $('#kSp').textContent=money(sp);
+  $('#kAvg').textContent=elapsed?money(Math.round(sp/elapsed)):'–';
+  $('#kCnt').textContent=String(arr.length);
+  drawC1(days,counted,elapsed);
+  const g={},gc={};arr.forEach(e=>{const c=CI[e.cat]?e.cat:'其他';g[c]=(g[c]||0)+(+e.amt||0);gc[c]=(gc[c]||0)+1});
+  const cs=Object.entries(g).sort((a,b)=>b[1]-a[1]);
+  if(!sp){$('#c3').innerHTML='<p class="empty">這一期還沒有支出</p>';$('#c3cap').textContent=''}
+  else{
+    $('#c3cap').innerHTML=`最多花在<b>${esc(cs[0][0])}</b>，占 ${Math.round(cs[0][1]/sp*100)}%`;
+    $('#c3').innerHTML=cs.map(([c,v],i)=>`<div class="crow">${icon(c)}<span>${esc(c)}</span>${hbar(v,cs[0][1],i===0)}<span class="cv n">${Math.round(v/sp*100)}%<br><span class="cnt">${money(v)} · ${gc[c]} 筆</span></span></div>`).join('');
+  }
+  const per=days.map(d=>sum(arr.filter(e=>e.date===d)));
+  const B=budgetFor(cur),lim=B/days.length,mx=Math.max(...per,cInc?0:lim)||1;
+  $('#c2').innerHTML=per.map((v,i)=>`<button type="button" data-i="${i}" class="${v>lim&&!cInc?'hi':''}${i===c2sel?' sel':''}" aria-label="${short(days[i])} ${money(v)}"><i style="height:${(v/mx*100).toFixed(1)}%"></i></button>`).join('')+(cInc?'':`<div class="lim" style="bottom:${(lim/mx*100).toFixed(1)}%"><span>每日額度 ${money(Math.round(lim))}</span></div>`);
+  $('#c2x').innerHTML=`<span>${short(days[0])}</span><span>${short(days[Math.floor(days.length/2)])}</span><span>${short(days[days.length-1])}</span>`;
+  if(c2sel>=0&&c2sel<days.length){$('#c2cap').innerHTML=`<b>${esc(dLabel(days[c2sel]))}</b>：${money(per[c2sel])}`}
+  else{const mi=per.indexOf(Math.max(...per));$('#c2cap').innerHTML=per[mi]>0?`最多的一天是 <b>${esc(short(days[mi]))}</b>，花了 ${money(per[mi])}。點柱子看每天的金額。`:'還沒有支出'}
+  const wk=[1,2,3,4,5,6,0].map(w=>[w,sum(arr.filter(e=>pdt(e.date).getDay()===w))]);
+  const wm=Math.max(...wk.map(x=>x[1]));
+  $('#c4').innerHTML=wm?wk.map(([w,v])=>`<div class="wrow"><span>週${WK[w]}</span>${hbar(v,wm,v===wm)}<span class="cv n">${money(v)}</span></div>`).join(''):'<p class="empty">這一期還沒有支出</p>';
+  const top=wk.find(x=>x[1]===wm);$('#c4cap').innerHTML=wm?`<b>週${WK[top[0]]}</b>花最多`:'';
+  const ks=[5,4,3,2,1,0].map(n=>kShift(cur,-n));
+  const vs=ks.map(k=>sum(exps().filter(e=>cycleOf(e.date)===k&&counts(e)))),bs=ks.map(budgetFor);
+  const m5=Math.max(...vs,...bs)||1;
+  $('#c5').innerHTML=ks.map((k,i)=>`<div><i class="${vs[i]>bs[i]?'hi':''}${k===cur?' now':''}" style="height:${(vs[i]/m5*100).toFixed(1)}%"></i><u style="bottom:${(bs[i]/m5*100).toFixed(1)}%"></u><span class="n" style="bottom:calc(${(Math.max(vs[i],bs[i])/m5*100).toFixed(1)}% + 4px)">${vs[i]?money(vs[i]):''}</span></div>`).join('');
+  $('#c5x').innerHTML=ks.map(k=>`<span>${esc(cLabel(k).split('–')[0])}</span>`).join('');
+  const ov=ks.filter((k,i)=>vs[i]>bs[i]).length;
+  $('#c5cap').textContent=`虛線是每期預算，只算計入月預算的花費。${ov?`有 ${ov} 期超出預算。`:'這幾期都沒有超出預算。'}`;
+  const ps=Object.values(S.proj);$('#c6w').hidden=!ps.length;
+  if(ps.length){
+    const pv=ps.map(p=>[p,sum(exps().filter(e=>e.proj===p.id))]).sort((a,b)=>b[1]-a[1]);const pm=Math.max(...pv.map(x=>Math.max(x[1],+x[0].budget||0)))||1;
+    $('#c6').innerHTML=pv.map(([p,v])=>`<div class="crow" style="grid-template-columns:minmax(0,7em) minmax(0,1fr) auto"><span>${esc(p.name)}<small class="cnt" style="display:block">${esc(p.kind||'')}${p.budget?` · 預算 ${money(p.budget)}`:''}</small></span>${hbar(v,pm,p.budget&&v>p.budget)}<span class="cv n">${money(v)}</span></div>`).join('');
+  }
+}
+let c1st=null;
+function drawC1(days,counted,elapsed){
+  const svg=$('#c1'),W=svg.clientWidth||340,H=210,L=8,R=58,T=14,Bm=26;
+  const B=budgetFor(cur),n=days.length;
+  const per=days.map(d=>sum(counted.filter(e=>e.date===d)));
+  const cum=[];per.reduce((a,v,i)=>(cum[i]=a+v),0);
+  const shown=Math.max(0,elapsed);
+  const ymax=Math.max(B,shown?cum[shown-1]:0)*1.1||1;
+  const x=i=>L+(n>1?i*(W-L-R)/(n-1):0),y=v=>T+(1-v/ymax)*(H-T-Bm);
+  const pace=i=>B*(i+1)/n;
+  let h=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line2)" stroke-width="1.5"/>`;
+  h+=`<line x1="${L}" x2="${W-R}" y1="${y(B)}" y2="${y(B)}" stroke="var(--line2)" stroke-width="1"/>`;
+  h+=`<text x="${W-R+6}" y="${y(B)+4}">${money(B)}</text>`;
+  h+=`<path d="M${x(0)} ${y(pace(0))}L${x(n-1)} ${y(B)}" stroke="var(--sub)" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>`;
+  if(shown){
+    const pts=cum.slice(0,shown).map((v,i)=>`${x(i).toFixed(1)} ${y(v).toFixed(1)}`);
+    h+=`<path d="M${x(0)} ${y(0)}L${pts.join('L')}L${x(shown-1)} ${y(0)}Z" fill="var(--navy)" opacity=".1"/>`;
+    h+=`<path d="M${pts.join('L')}" stroke="${cum[shown-1]>B?'var(--acc)':'var(--navy)'}" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+    h+=`<circle cx="${x(shown-1)}" cy="${y(cum[shown-1])}" r="5" fill="var(--navy)" stroke="var(--paper)" stroke-width="2"/>`;
+    const ly=Math.max(T+10,y(cum[shown-1])-8),far=x(shown-1)>W-R-40;
+    h+=`<text class="lb" x="${shown<n?(far?x(shown-1)-6:x(shown-1)+8):Math.min(x(shown-1)+8,W-R+6)}" y="${ly}" text-anchor="${shown<n&&far?'end':'start'}">${money(cum[shown-1])}</text>`;
+  }
+  h+=`<text x="${W-R+6}" y="${y(B)+20}">預算</text>`;
+  h+=`<text x="${L}" y="${H-6}">${esc(short(days[0]))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${esc(short(days[n-1]))}</text>`;
+  h+=`<line id="c1x" x1="0" x2="0" y1="${T}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1" opacity="0"/><circle id="c1d" r="4.5" fill="var(--acc)" opacity="0"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+  c1st={days,per,cum,shown,x,y,pace,n,L,R,W};
+  c1cap();
+}
+function c1cap(i){
+  const c=c1st,cap=$('#c1cap');if(!c)return;
+  if(!c.shown){cap.textContent='這一期還沒開始。';return}
+  if(i===undefined){const k=c.shown-1,d=Math.round(c.cum[k]-c.pace(k));
+    cap.innerHTML=Math.abs(d)<1?'目前剛好照著預算進度。':d<0?`目前比預算進度<b>少花 ${money(-d)}</b>，很穩。`:`目前比預算進度<b>多花 ${money(d)}</b>，接下來可以省一點。`;return}
+  cap.innerHTML=`<b>${esc(dLabel(c.days[i]))}</b>：當天 ${money(c.per[i])}，累計 ${money(c.cum[i])}，進度線 ${money(Math.round(c.pace(i)))}`;
+}
+{
+  const svg=$('#c1');
+  const mv=ev=>{const c=c1st;if(!c||!c.shown)return;const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*c.W/r.width;
+    let i=Math.round((px-c.L)/((c.W-c.L-c.R)/Math.max(1,c.n-1)));i=Math.max(0,Math.min(c.shown-1,i));
+    const xl=$('#c1x'),dt=$('#c1d');xl.setAttribute('x1',c.x(i));xl.setAttribute('x2',c.x(i));xl.setAttribute('opacity','.35');
+    dt.setAttribute('cx',c.x(i));dt.setAttribute('cy',c.y(c.cum[i]));dt.setAttribute('opacity','1');c1cap(i)};
+  svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);
+  svg.addEventListener('pointerleave',()=>{const xl=$('#c1x'),dt=$('#c1d');if(xl)xl.setAttribute('opacity','0');if(dt)dt.setAttribute('opacity','0');c1cap()});
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(view==='chart')renderChart()});ro.observe(svg)}
+  $('#c2').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;c2sel=c2sel===i?-1:i;renderChart()});
+  $('#cInc').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;cInc=b.dataset.i==='1';writeLS('xhb-inc',cInc?1:0);renderChart()});
+}
+
+/* ---------- 刷哪張卡 ---------- */
+/*CALC*/
+const kNum=v=>v===null||v===undefined||v===''?null:+v;
+function kPct(r,at){if(r.rate_by){const k=Object.keys(r.rate_by)[0];return +(r.rate_by[k][at[k]]||0)}return +r.rate||0}
+const kHit=(r,ch)=>(r.channels.includes('*')||r.channels.includes(ch))&&!(r.except_channels||[]).includes(ch);
+const kCond=(r,at)=>!r.cond||Object.entries(r.cond).every(([k,v])=>[].concat(v).includes(at[k]));
+/* 一筆規則可拿多少：不填金額回傳百分比，填了回傳元 */
+function kGet(r,at,amt){
+  const p=kPct(r,at),mn=kNum(r.min_amt),fl=kNum(r.flat),cap=kNum(r.cap);
+  if(!amt)return fl!==null?0:p;
+  if(mn!==null&&amt<mn)return 0;
+  let v=fl!==null?fl:amt*p/100;if(cap!==null)v=Math.min(v,cap);
+  return v;
+}
+function kCalc(card,rules,ch,amt,day){
+  const at=card.attrs||{},reg=at.reg||[];
+  const live=rules.filter(r=>r.card_id===card.id&&r.start_date<=day&&day<=r.end_date);
+  if(!live.length)return {card,stale:true,v:0,up:0};
+  const m=live.filter(r=>kHit(r,ch)&&kCond(r,at));
+  const ok=r=>!r.needs_reg||reg.includes(r.id);
+  const bon=m.filter(r=>r.kind==='bonus');
+  let best=null;
+  for(const b of m.filter(r=>r.kind==='base')){
+    const all=[b,...bon];
+    const v=all.filter(ok).reduce((t,r)=>t+kGet(r,at,amt),0),up=all.reduce((t,r)=>t+kGet(r,at,amt),0);
+    if(!best||v>best.v+1e-9||(Math.abs(v-best.v)<1e-9&&up>best.up+1e-9))best={v,up,base:b};
+  }
+  const o=best||{v:0,up:0,base:null};
+  return {card,...o,used:o.base?[o.base,...bon].filter(ok):[],pend:o.base?[o.base,...bon].filter(r=>!ok(r)):[],info:m.filter(r=>r.kind==='info')};
+}
+function kRank(cards,rules,ch,amt,day){
+  return cards.map(c=>kCalc(c,rules,ch,amt,day)).sort((a,b)=>(!!a.stale-!!b.stale)||(Math.abs(b.v-a.v)>1e-9?b.v-a.v:0)||(Math.abs(b.up-a.up)>1e-9?b.up-a.up:0)||((a.base&&a.base.plan?1:0)-(b.base&&b.base.plan?1:0))||(a.card.sort-b.card.sort));
+}
+function kFind(list,q){
+  const n=t=>String(t).toLowerCase().replace(/[\s\-・.]/g,''),k=n(q);if(!k)return list;
+  return list.filter(c=>[c.label,...(c.keywords||[])].some(w=>{const x=n(w);return x.includes(k)||(x.length>1&&k.includes(x))}));
+}
+/*END*/
+let kCh='',kAmt=0,kOpen=false;
+const kP=v=>nf.format(Math.round(v*10)/10)+'%';
+const kV=v=>kAmt?money(Math.round(v)):kP(v);
+const kNeed=r=>{const a=[];
+  if(kNum(r.flat)!==null)a.push(`滿 ${money(r.min_amt)}`);else if(kNum(r.min_amt)!==null)a.push(`單筆滿 ${money(r.min_amt)}`);
+  if(r.needs_reg)a.push(r.reg_until?`${short(r.reg_until)} 前要登錄`:'要登錄');
+  if(kNum(r.cap)!==null&&kNum(r.flat)===null)a.push(`${r.cap_period}最多回饋 ${money(r.cap)}`);
+  return a.join('，')};
+function kLines(o){
+  const at=o.card.attrs||{},L=[];
+  o.used.forEach(r=>{const n=kNeed({...r,needs_reg:false});
+    if(r.kind==='bonus'){const mn=kNum(r.min_amt),miss=kAmt&&mn!==null&&kAmt<mn;L.push(miss?`${r.title}沒算進去，${kNeed({...r,needs_reg:false,cap:null})}才有`:`含${r.title}${kNum(r.flat)!==null?'':' '+kP(kPct(r,at))}${n?`，${n}`:''}`)}
+    else if(n)L.push(n);
+    if(r.note)L.push(r.note)});
+  o.info.forEach(r=>L.push(`${r.plan?`「${r.plan}」`:''}${r.title}。${r.note}`));
+  return L;
+}
+function kPend(o){
+  return o.pend.map(r=>{const at=o.card.attrs||{},fl=kNum(r.flat)!==null;
+    return `<p>${esc(fl?r.title:`${r.title}再加 ${kP(kPct(r,at))}`)}：${esc(kNeed(r))}${r.note?`，${esc(r.note)}`:''}</p><button type="button" class="kr" data-reg="${esc(r.id)}" data-card="${esc(o.card.id)}">我登錄好了</button>`}).join('')
+    +o.used.filter(r=>r.needs_reg).map(r=>`<button type="button" class="kr" data-reg="${esc(r.id)}" data-card="${esc(o.card.id)}" aria-pressed="true">✓ ${esc(r.title)}已登錄</button>`).join('');
+}
+function kSetHtml(first){
+  const cs=S.ck.cards.filter(c=>(c.attr_defs||[]).length);
+  return `<div class="kres kset"><h2>${first?'先點一下你的條件':'我的條件'}</h2><p class="hint">${first?'回饋會因為這些不同，選好後結果才準。之後可以在這頁最下面改。':'改了會馬上重新比較。'}</p>${cs.map(c=>c.attr_defs.map(d=>
+    `<span class="f">${esc(c.name)}：${esc(d.label)}</span><div class="stk2">${d.opts.map(([v,t])=>`<button type="button" data-attr="${esc(d.k)}" data-val="${esc(v)}" data-card="${esc(c.id)}" class="${(c.attrs||{})[d.k]===v?'on':''}" aria-pressed="${(c.attrs||{})[d.k]===v}">${esc(t)}</button>`).join('')}</div>`).join('')).join('')}
+    <button type="button" class="btn" id="kDone" style="margin-top:16px">選好了</button></div>`;
+}
+function renderCard(){
+  const {cards,ch,rules}=S.ck,day=today();
+  if(!cards.length){$('#kRes').innerHTML='<div class="box"><p class="empty">讀取中…</p></div>';$('#kList').innerHTML='';return}
+  const first=cards.some(c=>(c.attr_defs||[]).length&&!(c.attrs||{}).ok);
+  $('#kSetTop').innerHTML=first||kOpen?kSetHtml(first):'';
+  $('#kSetBot').innerHTML=first||kOpen?'':'<button type="button" class="linkb" id="kEdit">修改我的條件</button>';
+  const c=ch.find(x=>x.key===kCh);
+  if(c){
+    const rk=kRank(cards,rules,kCh,kAmt,day),live=rk.filter(o=>!o.stale),top=live[0];
+    let h=`<h2>${esc(c.label)}</h2>${c.hint?`<p class="hint">${esc(c.hint)}</p>`:''}`;
+    if(!top||(top.v<=0&&top.up<=0))h+=`<p class="empty">${live.length?`${live.length===cards.length?'這幾張卡':'目前有資料的卡'}在這裡都沒有回饋`:'這個月的優惠還沒更新'}</p>`;
+    live.forEach((o,i)=>{
+      if(o.v<=0&&o.up<=0){if(top.v>0||top.up>0)h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}</span><span>沒有回饋</span></div></div>`;return}
+      const best=i===0,tie=i>0&&Math.abs(o.v-top.v)<1e-9,pl=o.base&&o.base.plan;
+      const up=o.up>o.v+1e-9?`<p>登錄成功的話是 ${kV(o.up)}</p>`:'';
+      if(best)h+=`<div class="k1"><div class="kt"><b>${esc(o.card.name)}</b><span class="n">${kV(o.v)}</span></div>${pl?`<span class="sw1">先切到「${esc(pl)}」</span>`:''}${up}${kLines(o).map(t=>`<p>${esc(t)}</p>`).join('')}${kPend(o)}</div>`;
+      else h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}${tie?'（一樣多）':''}</span><span class="n">${kV(o.v)}</span></div>${pl?`<p>要切到「${esc(pl)}」</p>`:''}${up}${tie||up?kLines(o).map(t=>`<p>${esc(t)}</p>`).join('')+kPend(o):''}</div>`;
+    });
+    rk.filter(o=>o.stale).forEach(o=>{h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}</span><span>等更新</span></div><p>之前的優惠已到期，還沒有新的資料，沒有列入比較。</p></div>`});
+    h+=`<div class="kam">${[0,500,1000,3000,10000].map(v=>`<button type="button" class="kc n${kAmt===v?' on':''}" data-amt="${v}" aria-pressed="${kAmt===v}">${v?money(v):'看 %'}</button>`).join('')}</div>`;
+    $('#kRes').innerHTML=`<div class="kres">${h}</div>`;
+  }else $('#kRes').innerHTML='';
+  kDraw();
+  const ds=cards.map(x=>x.checked_at).filter(Boolean).sort(),old=ds[0];
+  $('#kFoot').innerHTML=(old?`優惠在 ${esc(short(old))} 查過${old.slice(0,7)<day.slice(0,7)?'，這個月還沒更新':''}。滿額分期、生日月、領券這類限定活動沒有列入。`:'')
+    +'<br>'+cards.map(x=>`${/^https:\/\//.test(x.source_url||'')?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.name)}官方頁</a>`:esc(x.name)}${x.check_note?`：${esc(x.check_note)}`:''}`).join('<br>');
+}
+function kDraw(){
+  const q=$('#kQ').value.trim(),hit=kFind(S.ck.ch,q),btn=c=>`<button type="button" class="kc${c.key===kCh?' on':''}" data-ch="${esc(c.key)}" aria-pressed="${c.key===kCh}">${esc(c.label)}</button>`;
+  if(q){
+    const g=S.ck.ch.filter(c=>c.key==='general'||c.key==='ecom');
+    $('#kList').innerHTML=hit.length?`<div class="kcs">${hit.map(btn).join('')}</div>`:`<p class="kg">沒有這家店的特別優惠，看一般消費：</p><div class="kcs">${g.map(btn).join('')}</div>`;return}
+  const gs=[...new Set(S.ck.ch.map(c=>c.grp))];
+  $('#kList').innerHTML=gs.map(g=>`<p class="kg">${esc(g)}</p><div class="kcs">${S.ck.ch.filter(c=>c.grp===g).map(btn).join('')}</div>`).join('');
+}
+async function kSave(card,attrs){
+  card.attrs=attrs;saveCache();renderCard();
+  try{const{error}=await sb.from('xhb_cards').update({attrs}).eq('id',card.id);if(error)throw error}catch(e){toast('條件沒存到雲端，連上網再點一次')}
+}
+$('#goCard').addEventListener('click',()=>{kCh='';kAmt=0;kOpen=false;$('#kQ').value='';go('card')});
+$('#kBack').addEventListener('click',()=>go('home'));
+$('#kQ').addEventListener('input',kDraw);
+$('#v-card').addEventListener('click',ev=>{
+  const t=ev.target,b=t.closest('button');if(!b)return;
+  const card=S.ck.cards.find(c=>c.id===b.dataset.card);
+  if(b.dataset.ch){kCh=b.dataset.ch;$('#kQ').value='';$('#kQ').blur();renderCard();($('#kRes').firstElementChild||$('#v-card')).scrollIntoView({block:'start'});window.scrollBy(0,-12)}
+  else if(b.dataset.amt!==undefined){kAmt=+b.dataset.amt;renderCard()}
+  else if(b.dataset.attr&&card)kSave(card,{...card.attrs,[b.dataset.attr]:b.dataset.val});
+  else if(b.dataset.reg&&card){const r=(card.attrs||{}).reg||[],id=b.dataset.reg;kSave(card,{...card.attrs,reg:r.includes(id)?r.filter(x=>x!==id):[...r,id]})}
+  else if(b.id==='kDone'){kOpen=false;S.ck.cards.filter(c=>(c.attr_defs||[]).length&&!(c.attrs||{}).ok).forEach(c=>kSave(c,{...c.attrs,ok:true}));renderCard();window.scrollTo(0,0)}
+  else if(b.id==='kEdit'){kOpen=true;renderCard();window.scrollTo(0,0)}
+});
+
+function render(){
+  if(view==='login')renderLogin();else if(view==='home')renderHome();else if(view==='chart')renderChart();else if(view==='proj')renderProjects();else if(view==='pd')renderPD();else if(view==='card')renderCard();else renderSet();
+}
+function go(v){
+  view=v;
+  for(const s of ['login','home','card','chart','proj','pd','set'])$('#v-'+s).hidden=s!==v;
+  $('#tabs').hidden=v==='login';
+  $$('#tabs .tb').forEach(b=>b.dataset.v===(v==='pd'?'proj':v==='card'?'home':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  render();window.scrollTo(0,0);
+}
+
+/* ---------- 表單 ---------- */
+const sheet=$('#sheet');
+function show(id){$('#toast').hidden=true;$('#fExp').hidden=id!=='fExp';$('#fPrj').hidden=id!=='fPrj';sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+
+let eid=null,ecat='餐飲';
+function drawChips(){$('#eCats').innerHTML=CATS.map(c=>`<button type="button" class="chip${c[0]===ecat?' on':''}" data-c="${c[0]}" aria-pressed="${c[0]===ecat}">${icon(c[0])}${c[0]}</button>`).join('')}
+function openExp(id,proj){
+  const e=id?S.exp[id]:null;if(id&&!e)return;
+  eid=id||null;ecat=e&&CI[e.cat]?e.cat:'餐飲';
+  $('#eTitle').textContent=e?'修改這筆':'記一筆';
+  $('#eAmt').value=e?String(e.amt):'';
+  $('#eDate').value=e?e.date:today();
+  $('#eNote').value=e?(e.note||''):'';
+  const sel=e?(e.proj||''):(proj||'');
+  const ps=Object.values(S.proj).filter(p=>!p.done||p.id===sel).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $('#eProj').innerHTML='<option value="">日常（每月預算）</option>'+ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('#eProj').value=S.proj[sel]?sel:'';
+  $('#eDel').hidden=!e;$('#eErr').textContent='';
+  drawChips();show('fExp');
+  if(!e)setTimeout(()=>{try{$('#eAmt').focus()}catch(x){}},80);
+}
+$('#eCats').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;ecat=b.dataset.c;drawChips()});
+$('#fExp').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const a=num($('#eAmt').value);
+  if(!(a>0)){$('#eErr').textContent='請輸入金額';return}
+  const old=eid?S.exp[eid]:null;
+  const o={id:eid||newId(),amt:Math.round(a*100)/100,cat:ecat,note:$('#eNote').value.trim(),date:$('#eDate').value||today(),proj:$('#eProj').value||'',ts:old&&old.ts||Date.now()};
+  put('exp',o);closeSheet();
+  if(view==='home'&&!old&&counts(o)){cur=cycleOf(o.date);render()}
+  toast(old?'改好了':'記好了');
+});
+$('#eDel').addEventListener('click',()=>{
+  const o=S.exp[eid];if(!o)return;del('exp',eid);closeSheet();
+  toast('已刪除這筆',()=>put('exp',o));
+});
+
+let pid=null,pkind='出遊';
+function kindBtns(){$$('#pKind button').forEach(b=>{const on=b.dataset.k===pkind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function openPrj(id){
+  const p=id?S.proj[id]:null;if(id&&!p)return;
+  pid=id||null;pkind=p?(p.kind||'活動'):'出遊';
+  $('#pTitle').textContent=p?'編輯專案':'新專案';
+  $('#pName').value=p?p.name:'';
+  $('#pS').value=p?(p.start||''):'';$('#pE').value=p?(p.end||''):'';
+  $('#pB').value=p&&p.budget?p.budget:'';
+  $('#pIn').checked=p?!!p.inMonthly:false;
+  $('#pDone').checked=p?!!p.done:false;$('#pDoneW').hidden=!p;
+  $('#pDel').hidden=!p;$('#pConf').hidden=true;$('#pErr').textContent='';
+  kindBtns();show('fPrj');
+}
+$('#pKind').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;pkind=b.dataset.k;kindBtns()});
+$('#fPrj').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const name=$('#pName').value.trim();
+  if(!name){$('#pErr').textContent='請幫專案取個名字';return}
+  const s=$('#pS').value,e=$('#pE').value;
+  if(s&&e&&e<s){$('#pErr').textContent='結束日期要在開始日期之後';return}
+  const b=num($('#pB').value);
+  const old=pid?S.proj[pid]:null;
+  const o={id:pid||newId(),name,kind:pkind,start:s,end:e,budget:b>0?Math.round(b):0,inMonthly:$('#pIn').checked,done:$('#pDone').checked,ts:old&&old.ts||Date.now()};
+  put('proj',o);closeSheet();
+  if(!old){openP=o.id;go('pd')}
+  toast(old?'專案更新好了':'專案開好了');
+});
+$('#pDel').addEventListener('click',()=>{
+  const p=S.proj[pid];if(!p)return;
+  const n=exps().filter(e=>e.proj===pid).length;
+  $('#pConfT').textContent=n?`要刪除「${p.name}」和裡面的 ${n} 筆花費嗎？`:`要刪除「${p.name}」嗎？`;
+  $('#pConf').hidden=false;
+});
+$('#pNo').addEventListener('click',()=>{$('#pConf').hidden=true});
+$('#pYes').addEventListener('click',()=>{
+  const p=S.proj[pid];if(!p)return;
+  const es=exps().filter(e=>e.proj===pid);
+  es.forEach(e=>del('exp',e.id));del('proj',pid);closeSheet();go('proj');
+  toast(`已刪除「${p.name}」`,()=>{put('proj',p);es.forEach(e=>put('exp',e))});
+});
+
+/* ---------- 設定 ---------- */
+$('#sSave').addEventListener('click',()=>{
+  const v=num($('#sBud').value),c=num($('#sCur').value);
+  if(!(v>0)){toast('每月預算請輸入大於 0 的金額');return}
+  const sd=parseInt($('#sDay').value)||1;
+  S.set.startDay=sd;
+  const tk=cycleOf(today()),over={...(S.set.over||{})};
+  if(c>0)over[tk]=Math.round(c);else delete over[tk];
+  document.activeElement&&document.activeElement.blur();
+  putSet({budget:Math.round(v),startDay:sd,over});
+  cur=cycleOf(today());toast('預算設定更新好了');
+});
+$('#sOut').addEventListener('click',async()=>{
+  if(!sb)return;
+  if(outbox.length){await flush();if(outbox.length){toast(`還有 ${outbox.length} 筆沒存到雲端，連上網再登出`);return}}
+  await sb.auth.signOut();S.exp={};S.proj={};writeLS('xhb-cache',null);
+});
+$('#sCsv').addEventListener('click',()=>{
+  const rows=[['日期','分類','金額','備註','專案','計入每月預算']].concat(exps().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>{const p=S.proj[e.proj];return [e.date,e.cat,e.amt,e.note||'',p?p.name:'',counts(e)?'是':'否']}));
+  const csv=rows.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
+  try{navigator.clipboard.writeText(csv).then(()=>toast(`已複製 ${rows.length-1} 筆`),()=>toast('這裡沒辦法複製'))}catch(e){toast('這裡沒辦法複製')}
+});
+let arm=0,armT;
+$('#sClr').addEventListener('click',()=>{
+  const b=$('#sClr');
+  if(!arm){arm=1;b.textContent='再按一次，確定清除全部';armT=setTimeout(()=>{arm=0;b.textContent='清除所有資料'},4000);return}
+  clearTimeout(armT);arm=0;b.textContent='清除所有資料';
+  const be=exps(),bp=Object.values(S.proj);
+  be.forEach(e=>del('exp',e.id));bp.forEach(p=>del('proj',p.id));
+  toast('全部清除了',()=>{bp.forEach(p=>put('proj',p));be.forEach(e=>put('exp',e))});
+});
+
+/* ---------- 其他 ---------- */
+let undoFn=null,tt;
+function toast(msg,undo){
+  $('#tMsg').textContent=msg;undoFn=undo||null;$('#tUndo').hidden=!undo;
+  const t=$('#toast');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;undoFn=null},undo?6000:2200);
+}
+$('#tUndo').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('#toast').hidden=true;if(f)f()});
+
+$$('#tabs .tb').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+$('#fab').addEventListener('click',()=>openExp(null,view==='pd'?openP:''));
+function shift(n){cur=kShift(cur,n);c2sel=-1;render()}
+$('#mPrev').addEventListener('click',()=>shift(-1));
+$('#mNext').addEventListener('click',()=>shift(1));
+$('#cPrev').addEventListener('click',()=>shift(-1));
+$('#cNext').addEventListener('click',()=>shift(1));
+$('#pNew').addEventListener('click',()=>openPrj(null));
+$('#pdEdit').addEventListener('click',()=>openPrj(openP));
+$('#pdBack').addEventListener('click',()=>go('proj'));
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  if(t===sheet||t.closest('[data-close]')){closeSheet();return}
+  const e=t.closest('[data-e]');if(e){openExp(e.dataset.e);return}
+  const p=t.closest('[data-p]');if(p){openP=p.dataset.p;go('pd');return}
+  if(t.closest('#pNew2'))openPrj(null);
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!sheet.hidden)closeSheet()});
+setInterval(()=>{if(view==='home'&&night()!==sceneNight)renderHome()},60000);
+
+/* 啟動：沒有雲端元件時，用上次存在這台手機的資料 */
+if(!sb){
+  const c=readLS('xhb-cache',null);
+  if(c&&c.S){S.exp=c.S.exp||{};S.proj=c.S.proj||{};S.set={...S.set,...(c.S.set||{})};if(c.S.ck)S.ck=c.S.ck;overlay();ready=true;go('home')}
+  else go('login');
+  showStatus();
+}else{
+  view='home';$('#v-home').hidden=false;render();
+}
+if(false&&'serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
