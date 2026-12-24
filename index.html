@@ -185,6 +185,40 @@ select.t{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%
 .cyc span{position:absolute;left:-6px;right:-6px;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
 .cycx{display:flex;gap:8px;margin-top:6px}.cycx span{flex:1 1 0;text-align:center;font-size:12px;color:var(--sub)}
 .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+/* 刷哪張卡 */
+.cgo{display:flex;align-items:center;gap:12px;width:100%;border:1.4px solid var(--line2);background:var(--white);border-radius:22px;padding:10px 16px;margin-top:14px;min-height:60px;text-align:left;font-weight:700;box-shadow:var(--shadow)}
+.cgo .ic{background:var(--paper)}
+.cgo span:nth-child(2){flex:1}
+.cgo small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.kq{margin-bottom:12px}
+.kg{font-size:14px;color:var(--sub);margin:16px 4px 8px;font-weight:700}
+.kcs{display:flex;flex-wrap:wrap;gap:8px}
+.kc{border:1.6px solid transparent;border-radius:99px;background:var(--paper);min-height:44px;padding:8px 15px;font-size:15px}
+.kc.on{border-color:var(--line);background:var(--white);font-weight:700}
+.kres{background:var(--paper);border:1.4px solid var(--line2);border-radius:24px;padding:14px;margin-bottom:6px}
+.kres>h2{margin:0 2px 2px}
+.kres .hint{margin:0 2px 8px}
+.k1{background:var(--panel);color:#F6F4EE;border-radius:20px;padding:14px 16px;margin-top:8px}
+.k1 .kt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.k1 b{font-size:21px}
+.k1 .n{font-size:30px;font-weight:700;white-space:nowrap}
+.k1 p{margin:6px 0 0;font-size:14px;opacity:.88}
+.k1 .sw1{display:inline-block;margin-top:8px;background:#F6F4EE;color:#232323;border-radius:99px;padding:3px 14px;font-weight:700;font-size:15px;opacity:1}
+.k2{padding:12px 4px 4px;border-top:1.4px solid var(--line2);margin-top:12px}
+.k2+.k2{margin-top:8px}
+.k2 .kt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.k2 p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.kr{border:1.4px solid currentColor;background:none;border-radius:99px;min-height:44px;padding:6px 16px;margin-top:8px;font-size:14px;font-weight:700}
+.kam{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;align-items:center}
+.kam .kc{background:var(--bg);padding:8px 13px}
+.kam .kc.on{background:var(--white)}
+.kam input{flex:1 1 110px;width:auto;min-height:44px;padding:8px 14px}
+.kset .f{margin-top:14px}
+.kset .stk2{display:flex;flex-wrap:wrap;gap:8px}
+.kset .stk2 button{flex:1 1 auto;min-height:46px;border-radius:18px;border:1.6px solid transparent;background:var(--bg);padding:8px 14px;text-align:left}
+.kset .stk2 button.on{border-color:var(--line);background:var(--white);font-weight:700}
+.kfoot{font-size:13px;color:var(--sub);margin:18px 4px 0}
+.kfoot a{color:inherit;display:inline-block;padding:4px 0}
 /* 登入 */
 #v-login .box{padding:18px 18px 20px;margin-top:6px}
 #v-login h1{font-size:28px;margin:4px 0 2px}
@@ -229,10 +263,21 @@ select.t{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%
   </div>
   <p class="hint2" id="hDay"></p>
   <p id="hOther" hidden></p>
+  <button class="cgo" id="goCard" hidden><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/></svg></span><span>刷哪張卡？<small>點消費的地方，看哪張回饋高</small></span><span aria-hidden="true">›</span></button>
   <h2>花在哪裡</h2>
   <div class="box" id="hCats"></div>
   <h2>明細</h2>
   <div id="hList"></div>
+</section>
+
+<section id="v-card" hidden>
+  <header class="top"><button class="back" id="kBack">‹ 本期</button><h1>刷哪張卡</h1></header>
+  <div id="kSetTop"></div>
+  <div id="kRes"></div>
+  <input class="t kq" id="kQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="找店名，例如：蝦皮、高鐵" aria-label="找店名">
+  <div id="kList"></div>
+  <div id="kSetBot"></div>
+  <div id="kFoot" class="kfoot"></div>
 </section>
 
 <section id="v-chart" hidden>
@@ -408,7 +453,7 @@ function sceneSvg(withJar,desk){
 }
 
 /* ---------- 期別 ---------- */
-const S={exp:{},proj:{},set:{budget:20000,startDay:5,over:{}}};
+const S={exp:{},proj:{},set:{budget:20000,startDay:5,over:{}},ck:{cards:[],ch:[],rules:[]}};
 let view='home',openP=null,ready=false;
 const sDay=()=>Math.min(28,Math.max(1,parseInt(S.set.startDay)||1));
 const ym=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
@@ -473,14 +518,23 @@ async function load(){
     S.exp=Object.fromEntries(e.map(r=>[r.id,fromRow.exp(r)]));
     S.proj=Object.fromEntries(p.map(r=>[r.id,fromRow.proj(r)]));
     if(s[0])S.set={...S.set,...fromRow.set(s[0])};
-    overlay();ready=true;status='live';saveCache();showStatus();render();
+    overlay();ready=true;status='live';saveCache();showStatus();render();loadCards();
   }catch(err){if(!ready)status='slow';later();render()}
+}
+/* 信用卡優惠：每月由排程寫進雲端，這裡只讀；失敗就用上次的，不影響記帳 */
+async function loadCards(){
+  try{
+    const [c,h,r]=await Promise.all([fetchAll('xhb_cards'),fetchAll('xhb_card_channels'),fetchAll('xhb_card_rules')]);
+    const by=(a,b)=>a.sort-b.sort;
+    S.ck={cards:c.sort(by),ch:h.sort(by),rules:r};saveCache();
+    if(view==='card'||view==='home')render();
+  }catch(e){}
 }
 async function onUser(u){
   if(user&&user.id===u.id)return;
   user=u;
   const c=readLS('xhb-cache',null);
-  if(c&&c.uid===u.id&&c.S){S.exp=c.S.exp||{};S.proj=c.S.proj||{};S.set={...S.set,...(c.S.set||{})};overlay();ready=true}
+  if(c&&c.uid===u.id&&c.S){S.exp=c.S.exp||{};S.proj=c.S.proj||{};S.set={...S.set,...(c.S.set||{})};if(c.S.ck)S.ck=c.S.ck;overlay();ready=true}
   else if(c&&c.uid!==u.id){outbox=[];writeLS('xhb-outbox',[])}
   cur=cycleOf(today());
   status='connecting';go(view==='login'?'home':view);
@@ -586,6 +640,7 @@ function renderHome(){
   const jf=$('#hScene #jf');if(jf){const h=84*r;jf.setAttribute('y',196-h);jf.setAttribute('height',h)}
   const mo=$('#hScene #mouth');if(mo)mo.setAttribute('d',left<0?'M94 160q6-5 12 0':r<.25?'M95 158h10':'M94 156q6 6 12 0');
   const o=$('#hOther');o.hidden=!other;o.textContent=other?`另有小專案花費 ${money(other)}，另外計算，沒有計入上面的預算。`:'';
+  $('#goCard').hidden=!S.ck.cards.length;
   catRows(mine,$('#hCats'));
   listRows(mine,$('#hList'),'這一期還沒有記帳。按下方「記一筆」開始吧。',true);
 }
@@ -725,14 +780,136 @@ function c1cap(i){
   $('#cInc').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;cInc=b.dataset.i==='1';writeLS('xhb-inc',cInc?1:0);renderChart()});
 }
 
+/* ---------- 刷哪張卡 ---------- */
+/*CALC*/
+const kNum=v=>v===null||v===undefined||v===''?null:+v;
+function kPct(r,at){if(r.rate_by){const k=Object.keys(r.rate_by)[0];return +(r.rate_by[k][at[k]]||0)}return +r.rate||0}
+const kHit=(r,ch)=>(r.channels.includes('*')||r.channels.includes(ch))&&!(r.except_channels||[]).includes(ch);
+const kCond=(r,at)=>!r.cond||Object.entries(r.cond).every(([k,v])=>[].concat(v).includes(at[k]));
+/* 一筆規則可拿多少：不填金額回傳百分比，填了回傳元 */
+function kGet(r,at,amt){
+  const p=kPct(r,at),mn=kNum(r.min_amt),fl=kNum(r.flat),cap=kNum(r.cap);
+  if(!amt)return fl!==null?0:p;
+  if(mn!==null&&amt<mn)return 0;
+  let v=fl!==null?fl:amt*p/100;if(cap!==null)v=Math.min(v,cap);
+  return v;
+}
+function kCalc(card,rules,ch,amt,day){
+  const at=card.attrs||{},reg=at.reg||[];
+  const live=rules.filter(r=>r.card_id===card.id&&r.start_date<=day&&day<=r.end_date);
+  if(!live.length)return {card,stale:true,v:0,up:0};
+  const m=live.filter(r=>kHit(r,ch)&&kCond(r,at));
+  const ok=r=>!r.needs_reg||reg.includes(r.id);
+  const bon=m.filter(r=>r.kind==='bonus');
+  let best=null;
+  for(const b of m.filter(r=>r.kind==='base')){
+    const all=[b,...bon];
+    const v=all.filter(ok).reduce((t,r)=>t+kGet(r,at,amt),0),up=all.reduce((t,r)=>t+kGet(r,at,amt),0);
+    if(!best||v>best.v+1e-9||(Math.abs(v-best.v)<1e-9&&up>best.up+1e-9))best={v,up,base:b};
+  }
+  const o=best||{v:0,up:0,base:null};
+  return {card,...o,used:o.base?[o.base,...bon].filter(ok):[],pend:o.base?[o.base,...bon].filter(r=>!ok(r)):[],info:m.filter(r=>r.kind==='info')};
+}
+function kRank(cards,rules,ch,amt,day){
+  return cards.map(c=>kCalc(c,rules,ch,amt,day)).sort((a,b)=>(!!a.stale-!!b.stale)||(Math.abs(b.v-a.v)>1e-9?b.v-a.v:0)||(Math.abs(b.up-a.up)>1e-9?b.up-a.up:0)||((a.base&&a.base.plan?1:0)-(b.base&&b.base.plan?1:0))||(a.card.sort-b.card.sort));
+}
+function kFind(list,q){
+  const n=t=>String(t).toLowerCase().replace(/[\s\-・.]/g,''),k=n(q);if(!k)return list;
+  return list.filter(c=>[c.label,...(c.keywords||[])].some(w=>{const x=n(w);return x.includes(k)||(x.length>1&&k.includes(x))}));
+}
+/*END*/
+let kCh='',kAmt=0,kOpen=false;
+const kP=v=>nf.format(Math.round(v*10)/10)+'%';
+const kV=v=>kAmt?money(Math.round(v)):kP(v);
+const kNeed=r=>{const a=[];
+  if(kNum(r.flat)!==null)a.push(`滿 ${money(r.min_amt)}`);else if(kNum(r.min_amt)!==null)a.push(`單筆滿 ${money(r.min_amt)}`);
+  if(r.needs_reg)a.push(r.reg_until?`${short(r.reg_until)} 前要登錄`:'要登錄');
+  if(kNum(r.cap)!==null&&kNum(r.flat)===null)a.push(`${r.cap_period}最多回饋 ${money(r.cap)}`);
+  return a.join('，')};
+function kLines(o){
+  const at=o.card.attrs||{},L=[];
+  o.used.forEach(r=>{const n=kNeed({...r,needs_reg:false});
+    if(r.kind==='bonus'){const mn=kNum(r.min_amt),miss=kAmt&&mn!==null&&kAmt<mn;L.push(miss?`${r.title}沒算進去，${kNeed({...r,needs_reg:false,cap:null})}才有`:`含${r.title}${kNum(r.flat)!==null?'':' '+kP(kPct(r,at))}${n?`，${n}`:''}`)}
+    else if(n)L.push(n);
+    if(r.note)L.push(r.note)});
+  o.info.forEach(r=>L.push(`${r.plan?`「${r.plan}」`:''}${r.title}。${r.note}`));
+  return L;
+}
+function kPend(o){
+  return o.pend.map(r=>{const at=o.card.attrs||{},fl=kNum(r.flat)!==null;
+    return `<p>${esc(fl?r.title:`${r.title}再加 ${kP(kPct(r,at))}`)}：${esc(kNeed(r))}${r.note?`，${esc(r.note)}`:''}</p><button type="button" class="kr" data-reg="${esc(r.id)}" data-card="${esc(o.card.id)}">我登錄好了</button>`}).join('')
+    +o.used.filter(r=>r.needs_reg).map(r=>`<button type="button" class="kr" data-reg="${esc(r.id)}" data-card="${esc(o.card.id)}" aria-pressed="true">✓ ${esc(r.title)}已登錄</button>`).join('');
+}
+function kSetHtml(first){
+  const cs=S.ck.cards.filter(c=>(c.attr_defs||[]).length);
+  return `<div class="kres kset"><h2>${first?'先點一下你的條件':'我的條件'}</h2><p class="hint">${first?'回饋會因為這些不同，選好後結果才準。之後可以在這頁最下面改。':'改了會馬上重新比較。'}</p>${cs.map(c=>c.attr_defs.map(d=>
+    `<span class="f">${esc(c.name)}：${esc(d.label)}</span><div class="stk2">${d.opts.map(([v,t])=>`<button type="button" data-attr="${esc(d.k)}" data-val="${esc(v)}" data-card="${esc(c.id)}" class="${(c.attrs||{})[d.k]===v?'on':''}" aria-pressed="${(c.attrs||{})[d.k]===v}">${esc(t)}</button>`).join('')}</div>`).join('')).join('')}
+    <button type="button" class="btn" id="kDone" style="margin-top:16px">選好了</button></div>`;
+}
+function renderCard(){
+  $('#kRes').hidden=false;
+  const {cards,ch,rules}=S.ck,day=today();
+  if(!cards.length){$('#kRes').innerHTML='<div class="box"><p class="empty">讀取中…</p></div>';$('#kList').innerHTML='';return}
+  const first=cards.some(c=>(c.attr_defs||[]).length&&!(c.attrs||{}).ok);
+  $('#kSetTop').innerHTML=first||kOpen?kSetHtml(first):'';
+  $('#kSetBot').innerHTML=first||kOpen?'':'<button type="button" class="linkb" id="kEdit">修改我的條件</button>';
+  const c=ch.find(x=>x.key===kCh);
+  if(c){
+    const rk=kRank(cards,rules,kCh,kAmt,day),live=rk.filter(o=>!o.stale),top=live[0];
+    let h=`<h2>${esc(c.label)}</h2>${c.hint?`<p class="hint">${esc(c.hint)}</p>`:''}`;
+    if(!top||(top.v<=0&&top.up<=0))h+=`<p class="empty">${live.length?`${live.length===cards.length?'這幾張卡':'目前有資料的卡'}在這裡都沒有回饋`:'這個月的優惠還沒更新'}</p>`;
+    live.forEach((o,i)=>{
+      if(o.v<=0&&o.up<=0){if(top.v>0||top.up>0)h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}</span><span>沒有回饋</span></div></div>`;return}
+      const best=i===0,tie=i>0&&Math.abs(o.v-top.v)<1e-9,pl=o.base&&o.base.plan;
+      const up=o.up>o.v+1e-9?`<p>登錄成功的話是 ${kV(o.up)}</p>`:'';
+      if(best)h+=`<div class="k1"><div class="kt"><b>${esc(o.card.name)}</b><span class="n">${kV(o.v)}</span></div>${pl?`<span class="sw1">先切到「${esc(pl)}」</span>`:''}${up}${kLines(o).map(t=>`<p>${esc(t)}</p>`).join('')}${kPend(o)}</div>`;
+      else h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}${tie?'（一樣多）':''}</span><span class="n">${kV(o.v)}</span></div>${pl?`<p>要切到「${esc(pl)}」</p>`:''}${up}${tie||up?kLines(o).map(t=>`<p>${esc(t)}</p>`).join('')+kPend(o):''}</div>`;
+    });
+    rk.filter(o=>o.stale).forEach(o=>{h+=`<div class="k2"><div class="kt"><span>${esc(o.card.name)}</span><span>等更新</span></div><p>之前的優惠已到期，還沒有新的資料，沒有列入比較。</p></div>`});
+    h+=`<div class="kam">${[0,500,1000,3000,10000].map(v=>`<button type="button" class="kc n${kAmt===v?' on':''}" data-amt="${v}" aria-pressed="${kAmt===v}">${v?money(v):'看 %'}</button>`).join('')}</div>`;
+    $('#kRes').innerHTML=`<div class="kres">${h}</div>`;
+  }else $('#kRes').innerHTML='';
+  kDraw();
+  const ds=cards.map(x=>x.checked_at).filter(Boolean).sort(),old=ds[0];
+  $('#kFoot').innerHTML=(old?`優惠在 ${esc(short(old))} 查過${old.slice(0,7)<day.slice(0,7)?'，這個月還沒更新':''}。滿額分期、生日月、領券這類限定活動沒有列入。`:'')
+    +'<br>'+cards.map(x=>`${/^https:\/\//.test(x.source_url||'')?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.name)}官方頁</a>`:esc(x.name)}${x.check_note?`：${esc(x.check_note)}`:''}`).join('<br>');
+}
+function kDraw(){
+  const q=$('#kQ').value.trim(),hit=kFind(S.ck.ch,q),btn=c=>`<button type="button" class="kc${c.key===kCh?' on':''}" data-ch="${esc(c.key)}" aria-pressed="${c.key===kCh}">${esc(c.label)}</button>`;
+  if(q){
+    const g=S.ck.ch.filter(c=>c.key==='general'||c.key==='ecom');
+    $('#kList').innerHTML=hit.length?`<div class="kcs">${hit.map(btn).join('')}</div>`:`<p class="kg">沒有這家店的特別優惠，看一般消費：</p><div class="kcs">${g.map(btn).join('')}</div>`;return}
+  const gs=[...new Set(S.ck.ch.map(c=>c.grp))];
+  $('#kList').innerHTML=gs.map(g=>`<p class="kg">${esc(g)}</p><div class="kcs">${S.ck.ch.filter(c=>c.grp===g).map(btn).join('')}</div>`).join('');
+}
+async function kSave(card,attrs){
+  card.attrs=attrs;saveCache();renderCard();
+  try{const{error}=await sb.from('xhb_cards').update({attrs}).eq('id',card.id);if(error)throw error}catch(e){toast('條件沒存到雲端，連上網再點一次')}
+}
+$('#goCard').addEventListener('click',()=>{kCh='';kAmt=0;kOpen=false;$('#kQ').value='';go('card')});
+$('#kBack').addEventListener('click',()=>go('home'));
+$('#kQ').addEventListener('input',kDraw);
+/* 打字時先收起結果，店名才不會被鍵盤蓋住 */
+$('#kQ').addEventListener('focus',()=>{$('#kRes').hidden=true;window.scrollTo(0,0)});
+$('#v-card').addEventListener('click',ev=>{
+  const t=ev.target,b=t.closest('button');if(!b)return;
+  const card=S.ck.cards.find(c=>c.id===b.dataset.card);
+  if(b.dataset.ch){kCh=b.dataset.ch;$('#kQ').value='';$('#kQ').blur();renderCard();($('#kRes').firstElementChild||$('#v-card')).scrollIntoView({block:'start'});window.scrollBy(0,-12)}
+  else if(b.dataset.amt!==undefined){kAmt=+b.dataset.amt;renderCard()}
+  else if(b.dataset.attr&&card)kSave(card,{...card.attrs,[b.dataset.attr]:b.dataset.val});
+  else if(b.dataset.reg&&card){const r=(card.attrs||{}).reg||[],id=b.dataset.reg;kSave(card,{...card.attrs,reg:r.includes(id)?r.filter(x=>x!==id):[...r,id]})}
+  else if(b.id==='kDone'){kOpen=false;S.ck.cards.filter(c=>(c.attr_defs||[]).length&&!(c.attrs||{}).ok).forEach(c=>kSave(c,{...c.attrs,ok:true}));renderCard();window.scrollTo(0,0)}
+  else if(b.id==='kEdit'){kOpen=true;renderCard();window.scrollTo(0,0)}
+});
+
 function render(){
-  if(view==='login')renderLogin();else if(view==='home')renderHome();else if(view==='chart')renderChart();else if(view==='proj')renderProjects();else if(view==='pd')renderPD();else renderSet();
+  if(view==='login')renderLogin();else if(view==='home')renderHome();else if(view==='chart')renderChart();else if(view==='proj')renderProjects();else if(view==='pd')renderPD();else if(view==='card')renderCard();else renderSet();
 }
 function go(v){
   view=v;
-  for(const s of ['login','home','chart','proj','pd','set'])$('#v-'+s).hidden=s!==v;
+  for(const s of ['login','home','card','chart','proj','pd','set'])$('#v-'+s).hidden=s!==v;
   $('#tabs').hidden=v==='login';
-  $$('#tabs .tb').forEach(b=>b.dataset.v===(v==='pd'?'proj':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $$('#tabs .tb').forEach(b=>b.dataset.v===(v==='pd'?'proj':v==='card'?'home':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   render();window.scrollTo(0,0);
 }
 
@@ -879,7 +1056,7 @@ setInterval(()=>{if(view==='home'&&night()!==sceneNight)renderHome()},60000);
 /* 啟動：沒有雲端元件時，用上次存在這台手機的資料 */
 if(!sb){
   const c=readLS('xhb-cache',null);
-  if(c&&c.S){S.exp=c.S.exp||{};S.proj=c.S.proj||{};S.set={...S.set,...(c.S.set||{})};overlay();ready=true;go('home')}
+  if(c&&c.S){S.exp=c.S.exp||{};S.proj=c.S.proj||{};S.set={...S.set,...(c.S.set||{})};if(c.S.ck)S.ck=c.S.ck;overlay();ready=true;go('home')}
   else go('login');
   showStatus();
 }else{
