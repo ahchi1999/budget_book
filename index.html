@@ -213,6 +213,7 @@ select.t{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%
 .kr{border:1.4px solid currentColor;background:none;border-radius:99px;min-height:44px;padding:6px 16px;margin-top:8px;font-size:14px;font-weight:700}
 .kam{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;align-items:center}
 .kam .kc{background:var(--bg);padding:8px 13px}
+.kres .kcs .kc{background:var(--bg);padding:8px 13px}
 .kam .kc.on{background:var(--white)}
 .kam input{flex:1 1 110px;width:auto;min-height:44px;padding:8px 14px}
 .kset .f{margin-top:14px}
@@ -786,7 +787,9 @@ function c1cap(i){
 /*CALC*/
 const kNum=v=>v===null||v===undefined||v===''?null:+v;
 function kPct(r,at){if(r.rate_by){const k=Object.keys(r.rate_by)[0];return +(r.rate_by[k][at[k]]||0)}return +r.rate||0}
-const kHit=(r,ch)=>(r.channels.includes('*')||r.channels.includes(ch))&&!(r.except_channels||[]).includes(ch);
+/* ch 可以是一個代號，或「店家＋它比照的類別」兩個代號 */
+const kHit=(r,ch)=>{const a=[].concat(ch);return (r.channels.includes('*')||a.some(x=>r.channels.includes(x)))&&!a.some(x=>(r.except_channels||[]).includes(x))};
+const kKeys=c=>c.as_key?[c.key,c.as_key]:c.key;
 const kCond=(r,at)=>!r.cond||Object.entries(r.cond).every(([k,v])=>[].concat(v).includes(at[k]));
 /* 一筆規則可拿多少：不填金額回傳百分比，填了回傳元 */
 function kGet(r,at,amt){
@@ -889,12 +892,15 @@ function renderCard(){
   const first=cards.some(c=>(c.attr_defs||[]).length&&!(c.attrs||{}).ok);
   $('#kSetTop').innerHTML=first||kOpen?kSetHtml(first):'';
   $('#kSetBot').innerHTML=first||kOpen?'':'<button type="button" class="linkb" id="kEdit">修改我的條件</button>';
-  const c=ch.find(x=>x.key===kCh);
-  if(c){
-    const rk=kRank(cards,rules,kCh,kAmt,day),live=rk.filter(o=>!o.stale),top=live[0];
-    let h=`<h2>${esc(c.label)}</h2>${c.hint?`<p class="hint">${esc(c.hint)}</p>`:''}`;
+  const c=ch.find(x=>x.key===kCh),subs=c?ch.filter(x=>x.parent===c.key):[];
+  if(subs.length){
+    $('#kRes').innerHTML=`<div class="kres"><h2>${esc(c.label)}</h2><p class="hint">${esc(c.hint||'是哪一家？')}</p>${kGroups(subs)}</div>`;
+  }else if(c){
+    const up=ch.find(x=>x.key===c.parent),key=kKeys(c);
+    const rk=kRank(cards,rules,key,kAmt,day),live=rk.filter(o=>!o.stale),top=live[0];
+    let h=`${up?`<button type="button" class="linkb kup" data-ch="${esc(up.key)}">‹ 換一家</button>`:''}<h2>${esc(c.label)}</h2>${c.hint?`<p class="hint">${esc(c.hint)}</p>`:''}`;
     if(!top||(top.v<=0&&top.up<=0))h+=`<p class="empty">${live.length?`${live.length===rk.length?'這幾種付法':'目前有資料的付法'}在這裡都沒有回饋`:'這個月的優惠還沒更新'}</p>`;
-    const ex=kExtra(cards,rules,kCh,day);
+    const ex=kExtra(cards,rules,key,day);
     /* 加碼標 solo：不能和導購一起拿，導購改列在「也可以留意」 */
     const alone=top&&(top.used||[]).some(r=>r.kind==='bonus'&&r.solo);
     if(!alone)ex.portal.forEach(r=>{const p=kPct(r,{});h+=`<div class="kpo"><b>先從 ${esc(kSp(ex.T[r.card_id].name))}點進去${p?`，再多 ${nf.format(p)}%`:''}</b><p>${esc([kNum(r.cap)!==null?`${r.cap_period}最多 ${nf.format(r.cap)} 點`:'',r.note].filter(Boolean).join('，'))}</p></div>`});
@@ -918,13 +924,14 @@ function renderCard(){
   $('#kFoot').innerHTML=(old?`優惠在 ${esc(short(old))} 查過${old.slice(0,7)<day.slice(0,7)?'，這個月還沒更新':''}。名額和 LINE 購物的 % 會變動，結帳前以 App 顯示為準。滿額分期、生日月這類活動沒有列入。`:'')
     +'<br>'+cards.map(x=>`${/^https:\/\//.test(x.source_url||'')?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(kSp(x.name))}官方頁</a>`:esc(x.name)}${x.check_note?`：${esc(x.check_note)}`:''}`).join('<br>');
 }
+const kBtn=c=>{const on=c.key===kCh||(S.ck.ch.find(x=>x.key===kCh)||{}).parent===c.key;return `<button type="button" class="kc${on?' on':''}" data-ch="${esc(c.key)}" aria-pressed="${on}">${esc(c.label)}</button>`};
+const kGroups=L=>[...new Set(L.map(c=>c.grp))].map(g=>`<p class="kg">${esc(g)}</p><div class="kcs">${L.filter(c=>c.grp===g).map(kBtn).join('')}</div>`).join('');
 function kDraw(){
-  const q=$('#kQ').value.trim(),hit=kFind(S.ck.ch,q),btn=c=>`<button type="button" class="kc${c.key===kCh?' on':''}" data-ch="${esc(c.key)}" aria-pressed="${c.key===kCh}">${esc(c.label)}</button>`;
+  const q=$('#kQ').value.trim(),hit=kFind(S.ck.ch,q),btn=kBtn;
   if(q){
     const g=S.ck.ch.filter(c=>c.key==='general'||c.key==='ecom');
     $('#kList').innerHTML=hit.length?`<div class="kcs">${hit.map(btn).join('')}</div>`:`<p class="kg">沒有這家店的特別優惠，看一般消費：</p><div class="kcs">${g.map(btn).join('')}</div>`;return}
-  const gs=[...new Set(S.ck.ch.map(c=>c.grp))];
-  $('#kList').innerHTML=gs.map(g=>`<p class="kg">${esc(g)}</p><div class="kcs">${S.ck.ch.filter(c=>c.grp===g).map(btn).join('')}</div>`).join('');
+  $('#kList').innerHTML=kGroups(S.ck.ch.filter(c=>!c.parent));
 }
 async function kSave(card,attrs){
   card.attrs=attrs;saveCache();renderCard();
