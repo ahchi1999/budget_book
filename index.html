@@ -9,6 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小荷包">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="app-version" content="4">
 <title>小荷包記帳</title>
 <script>
 /* 外觀：auto 跟著手機、light、dark，只記在這台裝置；放最前面，開啟時才不會閃一下 */
@@ -1270,7 +1271,25 @@ if(!sb){
 }else{
   view='home';$('#v-home').hidden=false;render();
 }
-if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* 有新版就自己換：等表單關掉、沒有在打字才重新整理。app-version 和 sw.js 的快取版本要一起加 1 */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  const VER=d=>(d.match(/name="app-version" content="(\d+)"/)||[])[1],mine=document.querySelector('meta[name=app-version]').content;
+  let swapT=null;
+  const swap=async()=>{
+    try{
+      let v=0;/* 舊的快取可能還沒清掉，挑最新的看 */
+      for(const k of await caches.keys()){const r=await (await caches.open(k)).match('./');if(r)v=Math.max(v,+VER(await r.text())||0)}
+      if(v<=+mine||sessionStorage.getItem('xhb-swap')===String(v)||swapT)return;
+      swapT=setInterval(()=>{const a=document.activeElement;
+        if(!sheet.hidden||(a&&/^(INPUT|SELECT)$/.test(a.tagName)))return;
+        clearInterval(swapT);sessionStorage.setItem('xhb-swap',v);location.reload()},800);
+    }catch(e){}
+  };
+  navigator.serviceWorker.addEventListener('controllerchange',swap);
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>{
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})});
+  }).catch(()=>{}));
+}
 }
 </script>
 </body>
