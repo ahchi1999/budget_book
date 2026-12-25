@@ -10,6 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="小荷包">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小荷包記帳</title>
+<script>
+/* 外觀：auto 跟著手機、light、dark，只記在這台裝置；放最前面，開啟時才不會閃一下 */
+function setLook(v){
+  const d=v==='dark'||v==='light'?v:'';
+  if(d)document.documentElement.dataset.look=d;else delete document.documentElement.dataset.look;
+  document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=['#ECE9DF','#1C1E22'][d?+(d==='dark'):i]});
+}
+try{setLook(JSON.parse(localStorage.getItem('xhb-look')||'""'))}catch(e){}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -30,6 +39,7 @@
 --sh:0 1px 2px light-dark(#4a453a14,#0004),0 4px 14px light-dark(#4a453a12,#0003);
 --num:"XN",-apple-system,"PingFang TC",sans-serif;
 --ease:cubic-bezier(.2,.8,.25,1)}
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{min-height:100%}
@@ -431,6 +441,11 @@ select.t{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
     <button class="btn" id="sSave" style="margin-top:12px">儲存</button>
     <p class="hint">小專案預設「另外計算」，不佔每月預算。想計入的專案，可以在專案裡打開「計入每月預算」。</p>
   </div>
+  <h2>外觀</h2>
+  <div class="box">
+    <div class="seg" id="sLook" role="group" aria-label="外觀"><button type="button" data-l="auto">跟著手機</button><button type="button" data-l="light">淺色</button><button type="button" data-l="dark">深色</button></div>
+    <p class="hint" style="margin-bottom:0">只改這台裝置上的小荷包。</p>
+  </div>
   <h2>帳號</h2>
   <div class="box stk">
     <p id="sAcct"></p>
@@ -811,6 +826,7 @@ function renderSet(){
     const tk=cycleOf(today());$('#sCurL').textContent=`這一期的預算（${cLabel(tk)}）`;
     $('#sCur').value=isOver(tk)?S.set.over[tk]:'';
   }
+  const lk=readLS('xhb-look','auto');$$('#sLook button').forEach(b=>{const on=b.dataset.l===lk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#sAcct').textContent=user?`登入帳號：${user.email||''}`:'';
   const n=outbox.length;
   $('#sMode').textContent=status==='live'?(n?`還有 ${n} 筆正在存到雲端。`:'帳目存在雲端，和旅行手帳、習慣手帳是同一個帳號，換手機也看得到。'):status==='connecting'?'正在連線…':`現在連不上雲端${n?`，還有 ${n} 筆先存在這台手機`:''}，連上網會自動補上。`;
@@ -1185,6 +1201,7 @@ $('#pYes').addEventListener('click',()=>{
 });
 
 /* ---------- 設定 ---------- */
+$('#sLook').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(!b)return;writeLS('xhb-look',b.dataset.l);setLook(b.dataset.l);renderSet()});
 $('#sSave').addEventListener('click',()=>{
   const v=num($('#sBud').value),c=num($('#sCur').value);
   if(!(v>0)){toast('每月預算請輸入大於 0 的金額');return}

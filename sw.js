@@ -1,5 +1,5 @@
 // 小荷包記帳：離線時也能打開。帳目由頁面存在這台裝置，這裡只存畫面檔案。
-const CACHE = 'xhb-shell-v2';
+const CACHE = 'xhb-shell-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
